@@ -27,7 +27,7 @@
 					<span class="wave-bar" style={`animation-delay:${i * 0.08}s`}></span>
 				))}
 			</div>
-			<span class="cr-timer mono">12:34</span>
+			<span class="cr-timer">12:34</span>
 		</div>
 	</div>
 </div>
@@ -93,7 +93,7 @@
 		from { height: 4px; }
 		to   { height: 20px; }
 	}
-	.cr-timer { font-size: 11px; color: var(--text-muted); }
+	.cr-timer { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--text-muted); }
 </style>
 
 <script>

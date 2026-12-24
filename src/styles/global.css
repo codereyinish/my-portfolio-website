@@ -246,46 +246,49 @@ li { margin-bottom: 0.3em; }
 }
 
 /* ── Project demo panel (light theme) ───────────────
-   A black panel like the hero portrait: same corners and pixel squares,
-   with one colour per project. Lives here because the demos are
-   components, so page-scoped styles don't reach them. */
+   A soft tint of the project's own colour with ink-dark icons. Lives here
+   because the demos are components, so page-scoped styles don't reach them. */
 html[data-theme="light"] .project-demo {
-	--surface2: #141416;
-	--border: #2a2a2e;
-	--border-light: #3a3a40;
-	--text: #ffffff;
-	--text-secondary: #c9c9cf;
-	--text-muted: #94949c;
-	--blue: #60a5fa;
-	--accent: #38bdf8;
-	position: relative;
-	border-radius: 8px;
+	--accent: #5457d6;
+	--surface2: #ffffff;
+	--border: color-mix(in srgb, var(--accent) 18%, #fff);
+	--border-light: color-mix(in srgb, var(--accent) 28%, #fff);
+	--text-secondary: #333338;
+	--blue: var(--accent);
+	border-radius: 12px;
 	overflow: hidden;
-	color: var(--text);
-	background: #000;
+	background: color-mix(in srgb, var(--accent) 9%, #fff);
 }
-html[data-theme="light"] .project-row:nth-of-type(4n+2) .project-demo { --accent: #34d399; }
-html[data-theme="light"] .project-row:nth-of-type(4n+3) .project-demo { --accent: #818cf8; }
-html[data-theme="light"] .project-row:nth-of-type(4n+4) .project-demo { --accent: #fbbf24; }
-/* pixel squares, top right */
-html[data-theme="light"] .project-demo::after {
-	content: "";
-	position: absolute;
-	top: 14px;
-	right: 14px;
-	width: 28px;
-	height: 28px;
-	background:
-		linear-gradient(var(--accent) 0 0) 0 0 / 14px 14px,
-		linear-gradient(color-mix(in srgb, var(--accent) 45%, #000) 0 0) 14px 14px / 14px 14px,
-		linear-gradient(#fff 0 0) 20px 0 / 8px 8px;
-	background-repeat: no-repeat;
-}
+html[data-theme="light"] .project-row:nth-of-type(2) .project-demo { --accent: #2e5aac; }
+html[data-theme="light"] .project-row:nth-of-type(3) .project-demo { --accent: #0284a8; }
+html[data-theme="light"] .project-row:nth-of-type(4) .project-demo { --accent: #0f8a6d; }
+html[data-theme="light"] .project-row:nth-of-type(5) .project-demo { --accent: #c2700c; }
 html[data-theme="light"] .project-demo:has(+ .project-meta-box) { margin-bottom: 16px; }
-html[data-theme="light"] .demo-chrome { padding: 16px 18px 0; }
-html[data-theme="light"] .chrome-dot { display: none; }
-html[data-theme="light"] .chrome-url { font-size: 13px; font-weight: 500; color: var(--text); }
-html[data-theme="light"] .project-demo .demo-screen { padding: 20px 18px 18px; }
+html[data-theme="light"] .demo-chrome { display: none; }
+html[data-theme="light"] .project-demo .demo-screen { padding: 22px; }
+html[data-theme="light"] .project-demo .flow-screen { min-height: 240px; }
+
+html[data-theme="light"] .project-demo .flow-icon { color: var(--text); border-color: transparent; }
+html[data-theme="light"] .project-demo .flow-label { font-size: 12px; color: var(--text-secondary); }
+html[data-theme="light"] .project-demo .flow-node.active .flow-icon {
+	color: #fff;
+	background: var(--accent);
+	box-shadow: none;
+	animation: none;
+}
+html[data-theme="light"] .project-demo .flow-node.active .flow-label { color: var(--accent); font-weight: 600; }
+html[data-theme="light"] .project-demo .flow-caption { font-size: 12.5px; color: var(--text-secondary); }
+html[data-theme="light"] .project-demo .flow-rail {
+	background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, #fff) 0 6px, transparent 6px 12px);
+}
+html[data-theme="light"] .project-demo .flow-rail::before { display: none; }
+html[data-theme="light"] .project-demo .flow-packet { background: var(--accent); box-shadow: none; animation-name: flow-packet-plain; }
+html[data-theme="light"] .project-demo .mb-stage { background: #fff; }
+@keyframes flow-packet-plain {
+	0%, 100% { left: 0%; opacity: 0; }
+	8%, 92%  { opacity: 1; }
+	46%, 50% { left: 100%; opacity: 1; }
+}
 
 /* Tag text dark enough to read on white, still in its own colour */
 html[data-theme="light"] .project-row .tech-tag { color: color-mix(in srgb, var(--tc, #4b4b52) 62%, #000); }

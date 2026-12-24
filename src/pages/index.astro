@@ -6,6 +6,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import FlowDiagram from '../components/FlowDiagram.astro';
 import ClassRecDemo from '../components/ClassRecDemo.astro';
+import SaveAndReadDemo from '../components/SaveAndReadDemo.astro';
 import MBGPTDemo from '../components/MBGPTDemo.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { TECH_ICONS } from '../lib/techIcons';
@@ -138,9 +139,67 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 				<div class="projects-list">
 
-					<!-- 01 ColdVPN -->
+					<!-- ClassRec -->
 					<article class="project-row">
-						<div class="project-num mono">01</div>
+						<div class="project-content">
+							<div class="project-meta">
+								<span class="project-year">Q1 2026</span>
+								<span class="badge">Active</span>
+							</div>
+							<h3 class="project-title">ClassRec</h3>
+							<p class="project-desc">
+								A live lecture transcription SaaS — captures, transcribes, and organizes
+								classroom audio in real time so students can focus on learning instead of
+								frantic note-taking.
+							</p>
+							<div class="project-tech-row">
+								<span class="tech-tag" style="--tc:#3b82f6"><Fragment set:html={TECH_ICONS['Python']} />Python</span>
+								<span class="tech-tag" style="--tc:#06b6d4"><Fragment set:html={TECH_ICONS['FastAPI']} />FastAPI</span>
+								<span class="tech-tag" style="--tc:#8b5cf6"><Fragment set:html={TECH_ICONS['Whisper']} />Whisper</span>
+								<span class="tech-tag" style="--tc:#61dafb"><Fragment set:html={TECH_ICONS['React']} />React</span>
+								<span class="tech-tag" style="--tc:#22c55e"><Fragment set:html={TECH_ICONS['WebSockets']} />WebSockets</span>
+							</div>
+						</div>
+						<ClassRecDemo />
+					</article>
+
+					<div class="section-divider"></div>
+
+					<!-- SaveAndRead -->
+					<article class="project-row">
+						<div class="project-content">
+							<div class="project-meta">
+								<span class="project-year">Q4 2026</span>
+								<span class="badge badge-blue">Open Source</span>
+							</div>
+							<h3 class="project-title">SaveAndRead</h3>
+							<p class="project-desc">
+								A Chrome extension that searches everything you saved on YouTube and LinkedIn
+								by meaning, not exact words. The search runs entirely in your browser.
+							</p>
+							<div class="project-tech-row">
+								<span class="tech-tag" style="--tc:#ca8a04"><Fragment set:html={TECH_ICONS['JavaScript']} />JavaScript</span>
+								<span class="tech-tag" style="--tc:#f59e0b">Transformers.js</span>
+								<span class="tech-tag" style="--tc:#64748b">ONNX Runtime</span>
+								<span class="tech-tag" style="--tc:#3b82f6">Chrome Extension</span>
+							</div>
+							<div class="project-links">
+								<a href="https://chromewebstore.google.com/detail/mgpnlckhaekclpbkeecdjfpgoneepndd" target="_blank" rel="noopener" class="project-link">
+									Add to Chrome <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+								<a href="https://github.com/codereyinish/SaveAndRead" target="_blank" rel="noopener" class="project-link">
+									GitHub <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+								<a href="/blog/saveandread/" class="project-link">How I built it</a>
+							</div>
+						</div>
+						<SaveAndReadDemo />
+					</article>
+
+					<div class="section-divider"></div>
+
+					<!-- ColdVPN -->
+					<article class="project-row">
 						<div class="project-content">
 							<div class="project-meta">
 								<span class="project-year">Q2 2026</span>
@@ -179,9 +238,8 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 					<div class="section-divider"></div>
 
-					<!-- 02 ColdSpot -->
+					<!-- ColdSpot -->
 					<article class="project-row">
-						<div class="project-num mono">02</div>
 						<div class="project-content">
 							<div class="project-meta">
 								<span class="project-year">Q3 2026</span>
@@ -220,36 +278,8 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 					<div class="section-divider"></div>
 
-					<!-- 03 ClassRec -->
+					<!-- MBGPT -->
 					<article class="project-row">
-						<div class="project-num mono">03</div>
-						<div class="project-content">
-							<div class="project-meta">
-								<span class="project-year">Q1 2026</span>
-								<span class="badge">Active</span>
-							</div>
-							<h3 class="project-title">ClassRec</h3>
-							<p class="project-desc">
-								A live lecture transcription SaaS — captures, transcribes, and organizes
-								classroom audio in real time so students can focus on learning instead of
-								frantic note-taking.
-							</p>
-							<div class="project-tech-row">
-								<span class="tech-tag" style="--tc:#3b82f6"><Fragment set:html={TECH_ICONS['Python']} />Python</span>
-								<span class="tech-tag" style="--tc:#06b6d4"><Fragment set:html={TECH_ICONS['FastAPI']} />FastAPI</span>
-								<span class="tech-tag" style="--tc:#8b5cf6"><Fragment set:html={TECH_ICONS['Whisper']} />Whisper</span>
-								<span class="tech-tag" style="--tc:#61dafb"><Fragment set:html={TECH_ICONS['React']} />React</span>
-								<span class="tech-tag" style="--tc:#22c55e"><Fragment set:html={TECH_ICONS['WebSockets']} />WebSockets</span>
-							</div>
-						</div>
-						<ClassRecDemo />
-					</article>
-
-					<div class="section-divider"></div>
-
-					<!-- 04 MBGPT -->
-					<article class="project-row">
-						<div class="project-num mono">04</div>
 						<div class="project-content">
 							<div class="project-meta">
 								<span class="project-year">Q3 2024</span>
@@ -565,8 +595,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .section-link { display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--text-secondary);border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .2s,border-color .2s; }
 .section-link:hover { color:var(--text);border-color:var(--text-secondary); }
 .projects-list { display:flex;flex-direction:column; }
-.project-row { display:grid;grid-template-columns:56px 1fr 420px;gap:40px;align-items:start;padding:48px 0; }
-.project-num { font-size:13px;letter-spacing:1px;color:var(--text-muted);padding-top:4px; }
+.project-row { display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:start;padding:48px 0; }
 .project-meta { display:flex;align-items:center;gap:10px;margin-bottom:14px; }
 .project-year { font-size:11px;letter-spacing:1px;color:var(--text-muted); }
 .project-title { font-size:1.75rem;font-weight:700;letter-spacing:-.5px;margin-bottom:14px; }
@@ -932,7 +961,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	.hero-portrait-wrap { display: flex; }
 	.hero-portrait { max-width: 200px; aspect-ratio: 1/1; border-radius: 50%; object-position: top; }
 	.sq { display: none; }
-	.project-row { grid-template-columns: 40px 1fr; }
+	.project-row { grid-template-columns: 1fr; gap: 32px; }
 	.project-demo { display: none; }
 }
 @media (max-width: 1024px) {
@@ -946,8 +975,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 }
 @media (max-width: 480px) {
 	.hero { min-height: calc(100svh - 60px); }
-	.project-row { grid-template-columns: 1fr; }
-	.project-num { display: none; }
 	.contact-opts-row { grid-template-columns: 1fr; }
 }
 </style>
