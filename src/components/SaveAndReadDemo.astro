@@ -82,12 +82,13 @@
 		color: var(--text-muted);
 	}
 	.sr-search > svg { flex-shrink: 0; }
-	.sr-query { flex: 1; font-size: 13px; color: var(--text); white-space: nowrap; clip-path: inset(0 100% 0 0); }
+	.sr-query { font-size: 13px; color: var(--text); white-space: nowrap; clip-path: inset(0 100% 0 0); }
 	.sr-enter {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		width: 30px; height: 28px;
+		margin-left: auto;
 		border-radius: 6px;
 		border: 1px solid var(--border-light);
 		color: var(--text-secondary);
@@ -127,7 +128,7 @@
 		overflow: hidden;
 		background: #16213a;
 	}
-	.sr-thumb-text { font-size: 15px; font-weight: 700; line-height: 1.15; color: #fff; }
+	.sr-thumb-text { display: block; font-size: 15px; font-weight: 700; line-height: 1.15; color: #fff; }
 	.sr-thumb-text b { color: #ffd23f; }
 	.sr-play {
 		position: absolute;
@@ -164,9 +165,9 @@
 	.project-demo.in-view .sr-enter   { animation: sr-press var(--t) infinite; }
 	.project-demo.in-view .sr-steps   { animation: sr-steps var(--t) infinite; }
 	.project-demo.in-view .sr-line span { animation: sr-line var(--t) infinite; }
-	.project-demo.in-view .sr-step-1  { animation: sr-one   var(--t) infinite; }
-	.project-demo.in-view .sr-step-2  { animation: sr-two   var(--t) infinite; }
-	.project-demo.in-view .sr-step-3  { animation: sr-three var(--t) infinite; }
+	.project-demo.in-view .sr-step-1 :is(svg, .sr-label) { animation: sr-one   var(--t) infinite; }
+	.project-demo.in-view .sr-step-2 :is(svg, .sr-label) { animation: sr-two   var(--t) infinite; }
+	.project-demo.in-view .sr-step-3 :is(svg, .sr-label) { animation: sr-three var(--t) infinite; }
 	.project-demo.in-view .sr-card-1  { animation: sr-card  var(--t) infinite; }
 	.project-demo.in-view .sr-card-2  { animation: sr-card-late var(--t) infinite; }
 
