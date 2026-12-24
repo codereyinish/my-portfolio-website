@@ -107,6 +107,11 @@ function richText(arr = []) {
   }).join('');
 }
 
+/** Join a Notion rich-text array without any Markdown formatting. */
+function plainText(arr = []) {
+  return arr.map(t => t.plain_text).join('');
+}
+
 /** Pull all pages from a database, auto-paginating. */
 async function queryAll(databaseId, filter) {
   const pages = [];
@@ -282,6 +287,18 @@ async function main() {
     const slug = slugify(title);
     console.log(`  Processing: "${title}" → ${slug}.md`);
 
+    // A post with custom HTML (cards, graphs) is one code block holding the whole
+    // Markdown file, captioned "raw: <slug>". It is written exactly as it is.
+    const blocks  = await getBlocks(page.id);
+    const raw     = blocks.find(b => b.type === 'code' && plainText(b.code.caption).startsWith('raw:'));
+    const rawSlug = raw && slugify(plainText(raw.code.caption).slice(4));
+    if (rawSlug) {
+      const rawPath = path.join(OUT_DIR, `${rawSlug}.md`);
+      fs.writeFileSync(rawPath, plainText(raw.code.rich_text));
+      console.log(`  Written: ${rawPath}`);
+      continue;
+    }
+
     // Download hero image
     let heroImage;
     if (heroImageUrl) {
@@ -297,7 +314,6 @@ async function main() {
     }
 
     // Fetch and convert page content
-    const blocks = await getBlocks(page.id);
     const body   = await blocksToMarkdown(blocks, slug);
 
     // Build frontmatter
