@@ -852,7 +852,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	overflow: hidden;
 }
 /* ── Contact card ("Let's talk") ───────────── */
-.contact-section { padding: 80px 0 0; position: relative; }
+.contact-section { padding: 40px 0 88px; position: relative; }
 .contact-bg-text {
 	position: absolute;
 	top: 50%;
@@ -921,7 +921,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .contact-opts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .contact-opt-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
 .contact-opt-note { font-size: 11px; letter-spacing: 0.3px; color: var(--text-muted); }
-.contact-arrow { color: var(--text-secondary); flex-shrink: 0; }
+.contact-arrow { color: var(--text-secondary); flex-shrink: 0; margin-right: 52px; }
 .contact-deco {
 	position: absolute;
 	bottom: -4px; right: 8px;
@@ -938,6 +938,16 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	transition: color 0.2s;
 }
 .contact-socials a:hover { color: var(--text); }
+
+/* Light theme: the two options match the header's blue and outlined buttons */
+:global(html[data-theme="light"]) .contact-card { background: #fff; border-color: #e6e6ec; box-shadow: 0 12px 32px -16px rgba(37,99,235,0.22); }
+:global(html[data-theme="light"]) .contact-stripe { border-top-color: #e6e6ec; }
+:global(html[data-theme="light"]) .contact-opt { background: #fff; border: 1px solid var(--border-light); }
+:global(html[data-theme="light"]) .contact-opt:hover { border-color: var(--blue); }
+:global(html[data-theme="light"]) .contact-opt-wide { background: var(--blue); border-color: var(--blue); }
+:global(html[data-theme="light"]) .contact-opt-wide:hover { background: color-mix(in srgb, var(--blue) 90%, #000); }
+:global(html[data-theme="light"]) .contact-opt-wide :is(.contact-opt-title, .contact-opt-note, .contact-arrow, .contact-deco) { color: #fff; }
+:global(html[data-theme="light"]) .contact-opt-wide .contact-deco svg { opacity: 0.45; }
 
 /* ── Scroll progress line ──────────────────── */
 .scroll-progress-track {
