@@ -259,22 +259,23 @@ li { margin-bottom: 0.3em; }
    A soft tint of the project's own colour on white or near-black. Lives here
    because the demos are components, so page-scoped styles don't reach them. */
 html:root .project-demo {
-	--accent: #8e90f6;
+	--accent: #7779d9;
 	--paper: #0a0a0c;
-	--surface2: color-mix(in srgb, var(--accent) 5%, var(--paper));
-	--border: color-mix(in srgb, var(--accent) 22%, var(--paper));
-	--border-light: color-mix(in srgb, var(--accent) 34%, var(--paper));
+	--surface2: #151518;
+	--border: #26262b;
+	--border-light: #313138;
 	--text-secondary: #c4c4cc;
 	--on-accent: #0a0a0c;
 	--blue: var(--accent);
 	border-radius: 12px;
 	overflow: hidden;
-	background: color-mix(in srgb, var(--accent) 13%, var(--paper));
+	background: color-mix(in srgb, var(--accent) 4%, var(--paper));
+	box-shadow: inset 0 0 0 1px #202024;
 }
-html:root .project-row:nth-of-type(2) .project-demo { --accent: #7da6f5; }
-html:root .project-row:nth-of-type(3) .project-demo { --accent: #4cc4e6; }
-html:root .project-row:nth-of-type(4) .project-demo { --accent: #4fcfae; }
-html:root .project-row:nth-of-type(5) .project-demo { --accent: #eda55a; }
+html:root .project-row:nth-of-type(2) .project-demo { --accent: #6488cc; }
+html:root .project-row:nth-of-type(3) .project-demo { --accent: #4a9fb8; }
+html:root .project-row:nth-of-type(4) .project-demo { --accent: #4aa58d; }
+html:root .project-row:nth-of-type(5) .project-demo { --accent: #c08a50; }
 html:root .project-demo:has(~ .project-meta-box) { margin-bottom: 16px; }
 html:root .demo-chrome { display: none; }
 html:root .project-demo .demo-screen { padding: 22px; }
@@ -305,6 +306,7 @@ html[data-theme="light"] .project-demo {
 	--text-secondary: #333338;
 	--on-accent: #fff;
 	background: color-mix(in srgb, var(--accent) 9%, #fff);
+	box-shadow: none;
 }
 html[data-theme="light"] .project-row:nth-of-type(2) .project-demo { --accent: #2e5aac; }
 html[data-theme="light"] .project-row:nth-of-type(3) .project-demo { --accent: #0284a8; }
