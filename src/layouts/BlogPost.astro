@@ -33,7 +33,7 @@ const coverImg = heroImage ?? null;
 				<div class="cover-overlay"></div>
 				<div class="container">
 					<div class="cover-content animate-fadeInDown">
-						<a href="/blog" class="back-crumb mono">← Writing</a>
+						<a href="/blog" class="back-crumb">← Writing</a>
 						{tags && tags.length > 0 && (
 							<div class="cover-tags">
 								{tags.map(t => <span class="cover-tag">{t}</span>)}
@@ -41,7 +41,7 @@ const coverImg = heroImage ?? null;
 						)}
 						<h1 class="post-title">{title}</h1>
 						{description && <p class="post-desc">{description}</p>}
-						<div class="post-meta mono">
+						<div class="post-meta">
 							<span><FormattedDate date={pubDate} /></span>
 							{readTime && <span class="meta-sep">·</span>}
 							{readTime && <span>{readTime}</span>}
@@ -64,7 +64,7 @@ const coverImg = heroImage ?? null;
 						<div class="post-footer-line"></div>
 						{tags && tags.length > 0 && (
 							<div class="post-footer-tags">
-								<span class="tags-label mono">Tags</span>
+								<span class="tags-label">Tags</span>
 								<div class="tags-list">
 									{tags.map(t => (
 										<a href={`/blog?tag=${encodeURIComponent(t)}`} class="footer-tag">{t}</a>
@@ -97,7 +97,7 @@ const coverImg = heroImage ?? null;
 				{tocHeadings.length > 0 && (
 					<aside class="toc-sidebar">
 						<div class="toc-inner">
-							<p class="toc-label mono">On this page</p>
+							<p class="toc-label">On this page</p>
 							<nav class="toc-nav">
 								{tocHeadings.map(h => (
 									<a
@@ -119,7 +119,7 @@ const coverImg = heroImage ?? null;
 			<section class="related-section">
 				<div class="related-inner">
 					<div class="related-content">
-					<p class="related-label mono">Related posts</p>
+					<p class="related-label">Related posts</p>
 					<div class="related-grid">
 						{relatedPosts.map(p => (
 							<a href={`/blog/${p.id}/`} class="related-card">
@@ -131,7 +131,7 @@ const coverImg = heroImage ?? null;
 										{(p.data.tags ?? []).slice(0, 2).map(t => <span class="related-tag">{t}</span>)}
 									</div>
 									<p class="related-title">{p.data.title}</p>
-									<p class="related-date mono"><FormattedDate date={p.data.pubDate} /></p>
+									<p class="related-date"><FormattedDate date={p.data.pubDate} /></p>
 								</div>
 							</a>
 						))}
@@ -148,7 +148,7 @@ const coverImg = heroImage ?? null;
 			<button class="sub-popup-close" id="sub-popup-close" aria-label="Close">
 				<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
 			</button>
-			<p class="sub-popup-eyebrow mono">Newsletter</p>
+			<p class="sub-popup-eyebrow">Newsletter</p>
 			<p class="sub-popup-title">Stay in the loop</p>
 			<p class="sub-popup-sub">Get new essays straight to your inbox. No spam, unsubscribe anytime.</p>
 			<a href="https://mbista.beehiiv.com/subscribe" target="_blank" rel="noopener" class="sub-popup-btn">
@@ -203,9 +203,7 @@ const coverImg = heroImage ?? null;
 	}
 	.back-crumb {
 		display: inline-block;
-		font-size: 11px;
-		letter-spacing: 1.5px;
-		text-transform: uppercase;
+		font-size: 13px;
 		color: rgba(255,255,255,0.45);
 		margin-bottom: 16px;
 		transition: color 0.2s;
@@ -218,10 +216,8 @@ const coverImg = heroImage ?? null;
 		margin-bottom: 14px;
 	}
 	.cover-tag {
-		font-family: var(--font-mono);
-		font-size: 10px;
-		letter-spacing: 1px;
-		text-transform: uppercase;
+		font-family: var(--font-sans);
+		font-size: 13px;
 		padding: 3px 10px;
 		border: 1px solid rgba(255,255,255,0.2);
 		border-radius: 4px;
@@ -245,10 +241,8 @@ const coverImg = heroImage ?? null;
 	.post-meta {
 		display: flex;
 		gap: 20px;
-		font-size: 11px;
-		letter-spacing: 1px;
+		font-size: 13px;
 		color: rgba(255,255,255,0.4);
-		text-transform: uppercase;
 	}
 	.updated-note { color: rgba(255,255,255,0.3); }
 
@@ -395,17 +389,13 @@ const coverImg = heroImage ?? null;
 		flex-wrap: wrap;
 	}
 	.tags-label {
-		font-size: 11px;
-		letter-spacing: 1.5px;
-		text-transform: uppercase;
+		font-size: 13px;
 		color: var(--text-muted);
 	}
 	.tags-list { display: flex; gap: 8px; flex-wrap: wrap; }
 	.footer-tag {
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.5px;
-		text-transform: uppercase;
+		font-family: var(--font-sans);
+		font-size: 13px;
 		padding: 4px 12px;
 		border: 1px solid var(--border);
 		border-radius: 100px;
@@ -437,10 +427,8 @@ const coverImg = heroImage ?? null;
 	}
 	.toc-label {
 		font-family: var(--font-sans);
-		font-size: 11px;
+		font-size: 13px;
 		font-weight: 600;
-		letter-spacing: 1.5px;
-		text-transform: uppercase;
 		color: var(--text-muted);
 		margin-bottom: 14px;
 	}
@@ -562,9 +550,7 @@ const coverImg = heroImage ?? null;
 	}
 	.sub-popup-close:hover { color: var(--text); }
 	.sub-popup-eyebrow {
-		font-size: 10px;
-		letter-spacing: 2px;
-		text-transform: uppercase;
+		font-size: 13px;
 		color: var(--blue);
 		margin-bottom: 8px;
 	}
@@ -699,9 +685,7 @@ const coverImg = heroImage ?? null;
 		grid-column: 2;
 	}
 	.related-label {
-		font-size: 10px;
-		letter-spacing: 2px;
-		text-transform: uppercase;
+		font-size: 13px;
 		color: var(--text-muted);
 		margin-bottom: 14px;
 	}
@@ -731,10 +715,8 @@ const coverImg = heroImage ?? null;
 	.related-body { padding: 10px 12px 12px; }
 	.related-tags { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
 	.related-tag {
-		font-family: var(--font-mono);
-		font-size: 9px;
-		text-transform: uppercase;
-		letter-spacing: 0.5px;
+		font-family: var(--font-sans);
+		font-size: 13px;
 		color: var(--text-muted);
 		border: 1px solid var(--border);
 		border-radius: 4px;

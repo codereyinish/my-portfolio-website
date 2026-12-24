@@ -3,12 +3,12 @@
 // ancestor .project-row is hovered. Used on the homepage and the projects page.
 ---
 
-<div class="project-demo">
+<div class="project-demo plays-in-view">
 	<div class="demo-chrome">
 		<span class="chrome-dot" style="background:#ff5f56"></span>
 		<span class="chrome-dot" style="background:#febc2e"></span>
 		<span class="chrome-dot" style="background:#28c840"></span>
-		<span class="chrome-url mono">mbgpt · comment assistant</span>
+		<span class="chrome-url">mbgpt · comment assistant</span>
 	</div>
 	<div class="demo-screen mbgpt-screen">
 		<div class="mb-comment">
@@ -19,15 +19,15 @@
 		</div>
 		<div class="mb-stages">
 			<div class="mb-stage mb-stage-1">
-				<span class="mb-label mono">01 · Generic</span>
+				<span class="mb-label">Generic</span>
 				<p>Thank you for your kind comment!</p>
 			</div>
 			<div class="mb-stage mb-stage-2">
-				<span class="mb-label mono">02 · RAG</span>
+				<span class="mb-label">RAG</span>
 				<p>Glad the dropout explanation clicked for you!</p>
 			</div>
 			<div class="mb-stage mb-stage-3 mb-best">
-				<span class="mb-label mono">03 · Fine-tuned ✦</span>
+				<span class="mb-label">Fine-tuned</span>
 				<p>haha yeah overfitting got me too for the longest time 😅 stay tuned next week</p>
 			</div>
 		</div>
@@ -49,11 +49,15 @@
 		transform: translateX(-8px);
 		transition: opacity 0.4s, transform 0.4s;
 	}
-	:global(.project-row:hover) .mb-stage-1 { opacity:1; transform:none; transition-delay: 0.1s; }
-	:global(.project-row:hover) .mb-stage-2 { opacity:1; transform:none; transition-delay: 0.3s; }
-	:global(.project-row:hover) .mb-stage-3 { opacity:1; transform:none; transition-delay: 0.5s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .mb-stage-1 { opacity:1; transform:none; transition-delay: 0.1s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .mb-stage-2 { opacity:1; transform:none; transition-delay: 0.3s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .mb-stage-3 { opacity:1; transform:none; transition-delay: 0.5s; }
 	.mb-best { border-color: rgba(16,163,127,0.35); background: rgba(16,163,127,0.06); }
-	.mb-label { font-size: 9px; letter-spacing: 1px; color: var(--text-muted); display: block; margin-bottom: 3px; }
+	.mb-label { font-size: 11.5px; color: var(--text-muted); display: block; margin-bottom: 3px; }
 	.mb-stage p { font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.4; }
 	.mb-best p { color: var(--text); }
 </style>
+
+<script>
+	import '../scripts/play-in-view';
+</script>

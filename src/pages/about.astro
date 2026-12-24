@@ -18,7 +18,6 @@ import { TECH_ICONS } from '../lib/techIcons';
 				<!-- Top intro -->
 				<div class="about-top animate-fadeInDown">
 					<div class="about-intro">
-						<p class="eyebrow mono">About</p>
 						<h1>
 							I'm Manish,<br/>
 							a <span class="serif">builder</span> from Nepal<span style="color:var(--blue)">.</span>
@@ -74,7 +73,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 
 					<aside class="about-sidebar">
 						<div class="sidebar-card">
-							<h3 class="card-title mono">Quick facts</h3>
+							<h3 class="card-title">Quick facts</h3>
 							<ul class="fact-list">
 								<li>
 									<span class="fact-label">School</span>
@@ -100,7 +99,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 						</div>
 
 						<div class="sidebar-card">
-							<h3 class="card-title mono">Tech I use</h3>
+							<h3 class="card-title">Tech I use</h3>
 							<div class="tech-list">
 								<span class="tech-item"><Fragment set:html={TECH_ICONS['Python']}/>Python</span>
 								<span class="tech-item"><Fragment set:html={TECH_ICONS['FastAPI']}/>FastAPI</span>
@@ -114,7 +113,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 						</div>
 
 						<div class="sidebar-card contact-card">
-							<h3 class="card-title mono">Get in touch</h3>
+							<h3 class="card-title">Get in touch</h3>
 							<div class="contact-list">
 								<a href="mailto:manishbista.ai@gmail.com" class="contact-item">
 									<span class="contact-label">Email</span>
@@ -141,7 +140,6 @@ import { TECH_ICONS } from '../lib/techIcons';
 
 <style>
 	.page-main { padding-top: 100px; position: relative; z-index: 10; }
-	.eyebrow { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
 
 	/* Top */
 	.about-top {
@@ -187,6 +185,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 		line-height: 1.85;
 		margin-bottom: 1em;
 	}
+	:global(html[data-theme="light"]) .about-section p { color: var(--text-secondary); }
 	.about-section a { color: var(--blue); border-bottom: 1px solid rgba(59,130,246,0.3); transition: border-color 0.2s; }
 	.about-section a:hover { border-color: var(--blue); opacity: 0.85; }
 
@@ -199,12 +198,10 @@ import { TECH_ICONS } from '../lib/techIcons';
 		padding: 20px;
 	}
 	.card-title {
-		font-size: 10px;
-		letter-spacing: 2px;
-		text-transform: uppercase;
-		color: var(--text-muted);
+		font-size: 14px;
+		color: var(--text);
 		margin-bottom: 16px;
-		font-weight: 400;
+		font-weight: 600;
 	}
 	.fact-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0; }
 	.fact-list li {
@@ -216,14 +213,14 @@ import { TECH_ICONS } from '../lib/techIcons';
 		font-size: 13px;
 	}
 	.fact-list li:last-child { border-bottom: none; }
-	.fact-label { color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
+	.fact-label { color: var(--text-muted); font-family: var(--font-sans); font-size: 11px; }
 	.fact-val { color: var(--text-secondary); }
 	.tech-list { display: flex; flex-wrap: wrap; gap: 6px; }
 	.tech-item {
 		display: inline-flex;
 		align-items: center;
 		gap: 5px;
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
 		font-size: 11px;
 		padding: 3px 10px;
 		border: 1px solid var(--border);

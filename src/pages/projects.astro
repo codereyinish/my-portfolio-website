@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import FlowDiagram from '../components/FlowDiagram.astro';
 import ClassRecDemo from '../components/ClassRecDemo.astro';
+import SaveAndReadDemo from '../components/SaveAndReadDemo.astro';
 import MBGPTDemo from '../components/MBGPTDemo.astro';
 import { TECH_ICONS } from '../lib/techIcons';
 ---
@@ -18,18 +19,119 @@ import { TECH_ICONS } from '../lib/techIcons';
 		<main class="page-main">
 			<div class="container">
 				<div class="page-header animate-fadeInDown">
-					<p class="eyebrow mono">Case Studies</p>
 					<h1>Selected <span class="serif">Work</span></h1>
 					<p class="page-sub">Projects built with a focus on AI, developer tools, and real-world utility.</p>
 				</div>
 
 				<div class="section-divider"></div>
 
-				<!-- 01 ColdVPN -->
-				<article class="project-row animate-fadeInUp delay-1" id="coldvpn">
+				<!-- ClassRec -->
+				<article class="project-row animate-fadeInUp delay-1" id="classrec">
 					<div class="project-left">
 						<div class="project-num-row">
-							<span class="project-num mono">01</span>
+							<span class="badge badge-green"><i class="badge-dot"></i>Active</span>
+						</div>
+						<h2 class="project-title">ClassRec</h2>
+						<p class="project-desc">
+							A live lecture transcription SaaS that captures, transcribes, and organizes
+							classroom audio in real time. Students focus on understanding instead of frantic
+							note-taking. Built around OpenAI Whisper with a FastAPI backend and JavaScript frontend.
+						</p>
+						<p class="project-desc">
+							Supports real-time streaming via WebSockets, speaker diarization, and
+							auto-formatted notes export. Designed with students as the primary user.
+						</p>
+						<div class="project-tech-row">
+							<span class="tech-tag"><Fragment set:html={TECH_ICONS['Python']}/>Python</span>
+							<span class="tech-tag"><Fragment set:html={TECH_ICONS['FastAPI']}/>FastAPI</span>
+							<span class="tech-tag"><Fragment set:html={TECH_ICONS['OpenAI Whisper']}/>OpenAI Whisper</span>
+							<span class="tech-tag"><Fragment set:html={TECH_ICONS['JavaScript']}/>JavaScript</span>
+							<span class="tech-tag"><Fragment set:html={TECH_ICONS['WebSockets']}/>WebSockets</span>
+							<span class="tech-tag"><Fragment set:html={TECH_ICONS['PostgreSQL']}/>PostgreSQL</span>
+						</div>
+						<div class="project-links">
+							<a href="https://classrec.com" target="_blank" rel="noopener" class="project-link">
+									Visit site <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+							<a href="/blog/building-live-lecture-transcription-with-speaker-filtering-the-revised-pipeline/" class="project-link">How I built it</a>
+						</div>
+					</div>
+					<div class="project-right">
+						<ClassRecDemo />
+						<div class="project-meta-box">
+							<div class="meta-row">
+								<span class="meta-label">Timeline</span>
+								<span class="meta-val">Q1 2026 — Present</span>
+							</div>
+							<div class="meta-row">
+								<span class="meta-label">Type</span>
+								<span class="meta-val">SaaS · AI Tool</span>
+							</div>
+							<div class="meta-row">
+								<span class="meta-label">Status</span>
+								<span class="meta-val" style="color:var(--cyan)">Active development</span>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<div class="section-divider"></div>
+
+				<!-- SaveAndRead -->
+				<article class="project-row animate-fadeInUp delay-2" id="saveandread">
+					<div class="project-left">
+						<div class="project-num-row">
+							<span class="badge badge-blue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.3M9 13.8L4.8 6.6M15 13.8L10.9 21"/></svg>Chrome Extension</span>
+						</div>
+						<h2 class="project-title">SaveAndRead</h2>
+						<p class="project-desc">
+							A Chrome extension that searches everything you saved on YouTube and LinkedIn
+							by meaning, not exact words. Type what you remember, and it finds the save.
+						</p>
+						<p class="project-desc">
+							A multilingual embedding model runs inside the browser and turns each save into
+							vectors stored in IndexedDB, so the search itself never leaves your computer.
+						</p>
+						<div class="project-tech-row">
+							<span class="tech-tag"><Fragment set:html={TECH_ICONS['JavaScript']} />JavaScript</span>
+								<span class="tech-tag">Transformers.js</span>
+								<span class="tech-tag">ONNX Runtime</span>
+						</div>
+						<div class="project-links">
+							<a href="https://chromewebstore.google.com/detail/mgpnlckhaekclpbkeecdjfpgoneepndd" target="_blank" rel="noopener" class="project-link">
+									Add to Chrome <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+								<a href="https://github.com/codereyinish/SaveAndRead" target="_blank" rel="noopener" class="project-link">
+									GitHub <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+								<a href="/blog/saveandread/" class="project-link">How I built it</a>
+						</div>
+					</div>
+					<div class="project-right">
+						<SaveAndReadDemo />
+						<div class="project-meta-box">
+							<div class="meta-row">
+								<span class="meta-label">Timeline</span>
+								<span class="meta-val">Q4 2026 — Present</span>
+							</div>
+							<div class="meta-row">
+								<span class="meta-label">Type</span>
+								<span class="meta-val">Chrome Extension · AI Search</span>
+							</div>
+							<div class="meta-row">
+								<span class="meta-label">Status</span>
+								<span class="meta-val" style="color:var(--cyan)">Live on the Chrome Web Store</span>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<div class="section-divider"></div>
+
+				<!-- ColdVPN -->
+				<article class="project-row animate-fadeInUp delay-3" id="coldvpn">
+					<div class="project-left">
+						<div class="project-num-row">
 							<span class="badge badge-blue">Open Source</span>
 						</div>
 						<h2 class="project-title">ColdVPN</h2>
@@ -55,6 +157,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 								View on GitHub
 								<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
 							</a>
+							<a href="/blog/i-built-my-own-vpn-here-s-how-you-can-build-your-own/" class="project-link">How I built it</a>
 						</div>
 					</div>
 					<div class="project-right">
@@ -70,15 +173,15 @@ import { TECH_ICONS } from '../lib/techIcons';
 						/>
 						<div class="project-meta-box">
 							<div class="meta-row">
-								<span class="meta-label mono">Timeline</span>
+								<span class="meta-label">Timeline</span>
 								<span class="meta-val">Q2 2026</span>
 							</div>
 							<div class="meta-row">
-								<span class="meta-label mono">Type</span>
+								<span class="meta-label">Type</span>
 								<span class="meta-val">Systems · Networking</span>
 							</div>
 							<div class="meta-row">
-								<span class="meta-label mono">Status</span>
+								<span class="meta-label">Status</span>
 								<span class="meta-val" style="color:var(--cyan)">Open source</span>
 							</div>
 						</div>
@@ -87,12 +190,11 @@ import { TECH_ICONS } from '../lib/techIcons';
 
 				<div class="section-divider"></div>
 
-				<!-- 02 ColdSpot -->
-				<article class="project-row animate-fadeInUp delay-2" id="coldspot">
+				<!-- ColdSpot -->
+				<article class="project-row animate-fadeInUp delay-4" id="coldspot">
 					<div class="project-left">
 						<div class="project-num-row">
-							<span class="project-num mono">02</span>
-							<span class="badge">Private</span>
+							<span class="badge badge-amber"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Private</span>
 						</div>
 						<h2 class="project-title">ColdSpot</h2>
 						<p class="project-desc">
@@ -131,15 +233,15 @@ import { TECH_ICONS } from '../lib/techIcons';
 						/>
 						<div class="project-meta-box">
 							<div class="meta-row">
-								<span class="meta-label mono">Timeline</span>
+								<span class="meta-label">Timeline</span>
 								<span class="meta-val">Q3 2026</span>
 							</div>
 							<div class="meta-row">
-								<span class="meta-label mono">Type</span>
+								<span class="meta-label">Type</span>
 								<span class="meta-val">Systems · Networking</span>
 							</div>
 							<div class="meta-row">
-								<span class="meta-label mono">Status</span>
+								<span class="meta-label">Status</span>
 								<span class="meta-val" style="color:var(--text-muted)">Private · request access</span>
 							</div>
 						</div>
@@ -148,62 +250,11 @@ import { TECH_ICONS } from '../lib/techIcons';
 
 				<div class="section-divider"></div>
 
-				<!-- 03 ClassRec -->
-				<article class="project-row animate-fadeInUp delay-3" id="classrec">
-					<div class="project-left">
-						<div class="project-num-row">
-							<span class="project-num mono">03</span>
-							<span class="badge">Active</span>
-						</div>
-						<h2 class="project-title">ClassRec</h2>
-						<p class="project-desc">
-							A live lecture transcription SaaS that captures, transcribes, and organizes
-							classroom audio in real time. Students focus on understanding instead of frantic
-							note-taking. Built around OpenAI Whisper with a FastAPI backend and React frontend.
-						</p>
-						<p class="project-desc">
-							Supports real-time streaming via WebSockets, speaker diarization, and
-							auto-formatted notes export. Designed with students as the primary user.
-						</p>
-						<div class="project-tech-row">
-							<span class="tech-tag"><Fragment set:html={TECH_ICONS['Python']}/>Python</span>
-							<span class="tech-tag"><Fragment set:html={TECH_ICONS['FastAPI']}/>FastAPI</span>
-							<span class="tech-tag"><Fragment set:html={TECH_ICONS['OpenAI Whisper']}/>OpenAI Whisper</span>
-							<span class="tech-tag"><Fragment set:html={TECH_ICONS['React']}/>React</span>
-							<span class="tech-tag"><Fragment set:html={TECH_ICONS['WebSockets']}/>WebSockets</span>
-							<span class="tech-tag"><Fragment set:html={TECH_ICONS['PostgreSQL']}/>PostgreSQL</span>
-						</div>
-						<div class="project-links">
-							<span class="project-wip mono">GitHub · Demo — coming soon</span>
-						</div>
-					</div>
-					<div class="project-right">
-						<ClassRecDemo />
-						<div class="project-meta-box">
-							<div class="meta-row">
-								<span class="meta-label mono">Timeline</span>
-								<span class="meta-val">Q1 2026 — Present</span>
-							</div>
-							<div class="meta-row">
-								<span class="meta-label mono">Type</span>
-								<span class="meta-val">SaaS · AI Tool</span>
-							</div>
-							<div class="meta-row">
-								<span class="meta-label mono">Status</span>
-								<span class="meta-val" style="color:var(--cyan)">Active development</span>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<div class="section-divider"></div>
-
-				<!-- 04 MBGPT -->
+				<!-- MBGPT -->
 				<article class="project-row animate-fadeInUp delay-4" id="mbgpt">
 					<div class="project-left">
 						<div class="project-num-row">
-							<span class="project-num mono">04</span>
-							<span class="badge">Shipped</span>
+							<span class="badge badge-violet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7"/></svg>Shipped</span>
 						</div>
 						<h2 class="project-title">MBGPT</h2>
 						<p class="project-desc">
@@ -235,15 +286,15 @@ import { TECH_ICONS } from '../lib/techIcons';
 						<MBGPTDemo />
 						<div class="project-meta-box">
 							<div class="meta-row">
-								<span class="meta-label mono">Timeline</span>
+								<span class="meta-label">Timeline</span>
 								<span class="meta-val">Q3 2024</span>
 							</div>
 							<div class="meta-row">
-								<span class="meta-label mono">Type</span>
+								<span class="meta-label">Type</span>
 								<span class="meta-val">ML · NLP</span>
 							</div>
 							<div class="meta-row">
-								<span class="meta-label mono">Status</span>
+								<span class="meta-label">Status</span>
 								<span class="meta-val" style="color:var(--indigo)">Shipped</span>
 							</div>
 						</div>
@@ -258,7 +309,6 @@ import { TECH_ICONS } from '../lib/techIcons';
 <style>
 	.page-main { padding-top: 100px; position: relative; z-index: 10; }
 	.page-header { padding: 40px 0 48px; }
-	.eyebrow { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
 	h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 16px; }
 	.page-sub { color: var(--text-secondary); font-size: 1rem; max-width: 500px; margin: 0; }
 	.section-divider { margin: 0 0 64px; }
@@ -275,7 +325,6 @@ import { TECH_ICONS } from '../lib/techIcons';
 		gap: 12px;
 		margin-bottom: 16px;
 	}
-	.project-num { font-size: 13px; letter-spacing: 1px; color: var(--text-muted); }
 	.project-title { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 20px; }
 	.project-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.75; max-width: 520px; margin-bottom: 16px; }
 	.project-tech-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
@@ -283,7 +332,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 		display: inline-flex;
 		align-items: center;
 		gap: 5px;
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
 		font-size: 11px;
 		padding: 4px 12px;
 		border: 1px solid var(--border);
@@ -304,7 +353,6 @@ import { TECH_ICONS } from '../lib/techIcons';
 		transition: color 0.2s, border-color 0.2s;
 	}
 	.project-link:hover { color: var(--text); border-color: var(--text-secondary); }
-	.project-wip { font-size: 12px; color: var(--text-muted); }
 	.project-cover {
 		border-radius: 16px;
 		overflow: hidden;
@@ -351,7 +399,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 		border-bottom: 1px solid var(--border);
 	}
 	.meta-row:last-child { border-bottom: none; }
-	.meta-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
+	.meta-label { font-size: 13px; color: var(--text-muted); }
 	.meta-val { font-size: 13px; color: var(--text-secondary); }
 	@media (max-width: 1024px) {
 		.project-row { grid-template-columns: 1fr; gap: 40px; }

@@ -6,6 +6,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import FlowDiagram from '../components/FlowDiagram.astro';
 import ClassRecDemo from '../components/ClassRecDemo.astro';
+import SaveAndReadDemo from '../components/SaveAndReadDemo.astro';
 import MBGPTDemo from '../components/MBGPTDemo.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { TECH_ICONS } from '../lib/techIcons';
@@ -39,8 +40,8 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 							AI-powered software.
 						</h1>
 						<p class="hero-sub">
-							I build tools I wish existed — from live lecture transcription
-							to AI comment assistants. Based in New York, originally from Nepal&nbsp;🇳🇵
+							I build tools I wish existed, powered by AI and passion.
+							Based in New York, originally from Nepal&nbsp;🇳🇵
 						</p>
 						<div class="hero-actions">
 							<a href="/contact" class="btn btn-primary">Contact me</a>
@@ -62,12 +63,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 					</div>
 				</div>
 			</div>
-			<div class="scroll-indicator" aria-hidden="true">
-				<div class="scroll-line">
-					<div class="scroll-dot"></div>
-				</div>
-				<span class="scroll-label mono">scroll</span>
-			</div>
 		</section>
 
 		<!-- ═══ TECH STACK (canvas net + scrolling badges) ═ -->
@@ -77,13 +72,12 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 				<div class="container">
 					<div class="tech-card">
 						<div class="tech-card-header">
-							<p class="section-eyebrow mono">Tech Stack</p>
 							<h2 class="tech-card-h2">Tools I ship <span class="serif">production code</span> with</h2>
 						</div>
 
 						<!-- Languages -->
 						<div class="tech-row-group">
-							<span class="row-label mono">Languages</span>
+							<span class="row-label">Languages</span>
 							<div class="marquee-row">
 								<div class="marquee-track" style="--dur:32s">
 									{[...langBadges, ...langBadges].map(name => (
@@ -98,7 +92,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 						<!-- Frameworks & Tools -->
 						<div class="tech-row-group">
-							<span class="row-label mono">Frameworks &amp; Tools</span>
+							<span class="row-label">Frameworks &amp; Tools</span>
 							<div class="marquee-row marquee-reverse">
 								<div class="marquee-track" style="--dur:40s">
 									{[...frameBadges, ...frameBadges].map(name => (
@@ -113,7 +107,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 						<!-- AI / ML -->
 						<div class="tech-row-group">
-							<span class="row-label mono">AI &amp; ML</span>
+							<span class="row-label">AI &amp; ML</span>
 							<div class="marquee-row">
 								<div class="marquee-track" style="--dur:36s">
 									{[...aimlBadges, ...aimlBadges].map(name => (
@@ -135,7 +129,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 			<div class="container">
 				<div class="section-header">
 					<div>
-						<p class="section-eyebrow mono">Case Studies</p>
 						<h2>Selected <span class="serif">Work</span></h2>
 					</div>
 					<a href="/projects" class="section-link">
@@ -146,12 +139,75 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 				<div class="projects-list">
 
-					<!-- 01 ColdVPN -->
+					<!-- ClassRec -->
 					<article class="project-row">
-						<div class="project-num mono">01</div>
 						<div class="project-content">
 							<div class="project-meta">
-								<span class="project-year mono">Q2 2026</span>
+								<span class="project-year">Q1 2026</span>
+								<span class="badge badge-green"><i class="badge-dot"></i>Active</span>
+							</div>
+							<h3 class="project-title">ClassRec</h3>
+							<p class="project-desc">
+								A live lecture transcription SaaS — captures, transcribes, and organizes
+								classroom audio in real time so students can focus on learning instead of
+								frantic note-taking.
+							</p>
+							<div class="project-tech-row">
+								<span class="tech-tag" style="--tc:#3b82f6"><Fragment set:html={TECH_ICONS['Python']} />Python</span>
+								<span class="tech-tag" style="--tc:#06b6d4"><Fragment set:html={TECH_ICONS['FastAPI']} />FastAPI</span>
+								<span class="tech-tag" style="--tc:#8b5cf6"><Fragment set:html={TECH_ICONS['Whisper']} />Whisper</span>
+								<span class="tech-tag" style="--tc:#ca8a04"><Fragment set:html={TECH_ICONS['JavaScript']} />JavaScript</span>
+								<span class="tech-tag" style="--tc:#22c55e"><Fragment set:html={TECH_ICONS['WebSockets']} />WebSockets</span>
+							</div>
+							<div class="project-links">
+								<a href="https://classrec.com" target="_blank" rel="noopener" class="project-link">
+									Visit site <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+								<a href="/blog/building-live-lecture-transcription-with-speaker-filtering-the-revised-pipeline/" class="project-link">How I built it</a>
+							</div>
+						</div>
+						<ClassRecDemo />
+					</article>
+
+					<div class="section-divider"></div>
+
+					<!-- SaveAndRead -->
+					<article class="project-row">
+						<div class="project-content">
+							<div class="project-meta">
+								<span class="project-year">Q4 2026</span>
+								<span class="badge badge-blue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.3M9 13.8L4.8 6.6M15 13.8L10.9 21"/></svg>Chrome Extension</span>
+							</div>
+							<h3 class="project-title">SaveAndRead</h3>
+							<p class="project-desc">
+								A Chrome extension that searches everything you saved on YouTube and LinkedIn
+								by meaning, not exact words. The search runs entirely in your browser.
+							</p>
+							<div class="project-tech-row">
+								<span class="tech-tag" style="--tc:#ca8a04"><Fragment set:html={TECH_ICONS['JavaScript']} />JavaScript</span>
+								<span class="tech-tag" style="--tc:#f59e0b">Transformers.js</span>
+								<span class="tech-tag" style="--tc:#64748b">ONNX Runtime</span>
+							</div>
+							<div class="project-links">
+								<a href="https://chromewebstore.google.com/detail/mgpnlckhaekclpbkeecdjfpgoneepndd" target="_blank" rel="noopener" class="project-link">
+									Add to Chrome <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+								<a href="https://github.com/codereyinish/SaveAndRead" target="_blank" rel="noopener" class="project-link">
+									GitHub <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+								<a href="/blog/saveandread/" class="project-link">How I built it</a>
+							</div>
+						</div>
+						<SaveAndReadDemo />
+					</article>
+
+					<div class="section-divider"></div>
+
+					<!-- ColdVPN -->
+					<article class="project-row">
+						<div class="project-content">
+							<div class="project-meta">
+								<span class="project-year">Q2 2026</span>
 								<span class="badge badge-blue">Open Source</span>
 							</div>
 							<h3 class="project-title">ColdVPN</h3>
@@ -170,6 +226,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 								<a href="https://github.com/codereyinish/ColdVPN" target="_blank" rel="noopener" class="project-link">
 									GitHub <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
 								</a>
+								<a href="/blog/i-built-my-own-vpn-here-s-how-you-can-build-your-own/" class="project-link">How I built it</a>
 							</div>
 						</div>
 						<!-- Tunnel flow mockup -->
@@ -187,13 +244,12 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 					<div class="section-divider"></div>
 
-					<!-- 02 ColdSpot -->
+					<!-- ColdSpot -->
 					<article class="project-row">
-						<div class="project-num mono">02</div>
 						<div class="project-content">
 							<div class="project-meta">
-								<span class="project-year mono">Q3 2026</span>
-								<span class="badge">Private</span>
+								<span class="project-year">Q3 2026</span>
+								<span class="badge badge-amber"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Private</span>
 							</div>
 							<h3 class="project-title">ColdSpot</h3>
 							<p class="project-desc">
@@ -228,40 +284,12 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 					<div class="section-divider"></div>
 
-					<!-- 03 ClassRec -->
+					<!-- MBGPT -->
 					<article class="project-row">
-						<div class="project-num mono">03</div>
 						<div class="project-content">
 							<div class="project-meta">
-								<span class="project-year mono">Q1 2026</span>
-								<span class="badge">Active</span>
-							</div>
-							<h3 class="project-title">ClassRec</h3>
-							<p class="project-desc">
-								A live lecture transcription SaaS — captures, transcribes, and organizes
-								classroom audio in real time so students can focus on learning instead of
-								frantic note-taking.
-							</p>
-							<div class="project-tech-row">
-								<span class="tech-tag" style="--tc:#3b82f6"><Fragment set:html={TECH_ICONS['Python']} />Python</span>
-								<span class="tech-tag" style="--tc:#06b6d4"><Fragment set:html={TECH_ICONS['FastAPI']} />FastAPI</span>
-								<span class="tech-tag" style="--tc:#8b5cf6"><Fragment set:html={TECH_ICONS['Whisper']} />Whisper</span>
-								<span class="tech-tag" style="--tc:#61dafb"><Fragment set:html={TECH_ICONS['React']} />React</span>
-								<span class="tech-tag" style="--tc:#22c55e"><Fragment set:html={TECH_ICONS['WebSockets']} />WebSockets</span>
-							</div>
-						</div>
-						<ClassRecDemo />
-					</article>
-
-					<div class="section-divider"></div>
-
-					<!-- 04 MBGPT -->
-					<article class="project-row">
-						<div class="project-num mono">04</div>
-						<div class="project-content">
-							<div class="project-meta">
-								<span class="project-year mono">Q3 2024</span>
-								<span class="badge">Shipped</span>
+								<span class="project-year">Q3 2024</span>
+								<span class="badge badge-violet"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7"/></svg>Shipped</span>
 							</div>
 							<h3 class="project-title">MBGPT</h3>
 							<p class="project-desc">
@@ -292,7 +320,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 		<div class="container">
 			<div class="testimonials-header">
 				<div>
-					<p class="section-eyebrow mono">Testimonials</p>
 					<h2>What people say <span class="serif">about me</span></h2>
 				</div>
 				<div class="t-nav">
@@ -376,7 +403,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 				<div class="container">
 					<div class="section-header">
 						<div>
-							<p class="section-eyebrow mono">Writing</p>
 							<h2>Recent <span class="serif">Articles</span></h2>
 						</div>
 						<a href="/blog" class="section-link">
@@ -389,13 +415,15 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 							const accent = accents[i % accents.length];
 							return (
 								<a href={`/blog/${post.id}/`} class="blog-card" style={`--accent:${accent}`}>
-									<div class="blog-card-img-wrap">
-										<div class="blog-card-img" style={(() => { const img = post.data.thumbnail ?? post.data.heroImage; return img ? `background-image:url('${img}')` : ''; })()}></div>
-										<div class="blog-card-sketch"></div>
-										<div class="blog-card-accent"></div>
-									</div>
+									{(post.data.thumbnail ?? post.data.heroImage) && (
+										<div class="blog-card-img-wrap">
+											<div class="blog-card-img" style={`background-image:url('${post.data.thumbnail ?? post.data.heroImage}')`}></div>
+											<div class="blog-card-sketch"></div>
+											<div class="blog-card-accent"></div>
+										</div>
+									)}
 									<div class="blog-card-body">
-										<span class="blog-card-date mono"><FormattedDate date={post.data.pubDate} /></span>
+										<span class="blog-card-date"><FormattedDate date={post.data.pubDate} /></span>
 										<h3 class="blog-card-title">{post.data.title}</h3>
 										{post.data.description && <p class="blog-card-desc">{post.data.description}</p>}
 									</div>
@@ -416,7 +444,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 					<div class="contact-card-top">
 						<div>
 							<h2 class="serif contact-heading">Let's talk</h2>
-							<p class="mono contact-sub">OPEN TO PROJECTS &amp; COLLABORATIONS</p>
+							<p class="contact-sub">Open to projects &amp; collaborations</p>
 						</div>
 					</div>
 					<div class="contact-stripe"></div>
@@ -424,9 +452,8 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 						<a href="mailto:manishbista.ai@gmail.com" class="contact-opt contact-opt-wide">
 							<div>
 								<p class="contact-opt-title">Send me a message</p>
-								<p class="mono contact-opt-note">I reply within a day</p>
+								<p class="contact-opt-note">I reply within a day</p>
 							</div>
-							<svg class="contact-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
 							<div class="contact-deco contact-deco-mail">
 								<svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" opacity="0.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
 							</div>
@@ -434,7 +461,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 						<a href="/contact" class="contact-opt">
 							<div>
 								<p class="contact-opt-title">Schedule a call</p>
-								<p class="mono contact-opt-note">30 min · video or phone</p>
+								<p class="contact-opt-note">30 min · video or phone</p>
 							</div>
 							<div class="contact-deco contact-deco-cal">
 								<svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" opacity="0.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -472,8 +499,10 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
 .hero-ghost { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:8px; font-family:var(--font-sans); font-size:14px; font-weight:500; color:var(--text-secondary); background:transparent; border:none; cursor:pointer; transition:color 0.2s; text-decoration:none; }
 .hero-ghost:hover { color:var(--text); }
+:global(html[data-theme="light"]) .hero-ghost { border:1px solid var(--border-light); }
+:global(html[data-theme="light"]) .hero-ghost:hover { border-color:var(--text-secondary); }
 .stat-num { font-family:var(--font-sans);font-size:1.4rem;font-weight:700;color:var(--text);line-height:1; }
-.stat-label { font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.5px;text-transform:uppercase; }
+.stat-label { font-family:var(--font-sans);font-size: 13px;color:var(--text-muted); }
 .stat-divider { width:1px;height:36px;background:var(--border); }
 .hero-portrait-wrap { position:relative; display:flex; justify-content:center; align-items:center; }
 .hero-portrait { width:100%; max-width:460px; aspect-ratio:4/5; object-fit:cover; object-position:top; display:block; }
@@ -483,50 +512,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .sq-2 { width:44px; height:44px; top:22%; right:-2%; }
 .sq-3 { width:64px; height:64px; bottom:20%; left:2%; }
 .sq-4 { width:36px; height:36px; bottom:8%; left:8%; }
-
-/* ── Scroll indicator ──────────────────────── */
-.scroll-indicator {
-	position: absolute;
-	bottom: 36px;
-	left: 50%;
-	transform: translateX(-50%);
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 8px;
-}
-.scroll-line {
-	width: 1px;
-	height: 56px;
-	background: var(--border);
-	position: relative;
-	overflow: hidden;
-	border-radius: 1px;
-}
-.scroll-dot {
-	position: absolute;
-	top: -8px;
-	left: 50%;
-	transform: translateX(-50%);
-	width: 1px;
-	height: 18px;
-	background: var(--text-muted);
-	border-radius: 1px;
-	animation: scroll-drop 1.8s ease-in-out infinite;
-}
-@keyframes scroll-drop {
-	0%   { top: -18px; opacity: 0; }
-	20%  { opacity: 1; }
-	80%  { opacity: 1; }
-	100% { top: 56px; opacity: 0; }
-}
-.scroll-label {
-	font-size: 9px;
-	letter-spacing: 2.5px;
-	text-transform: uppercase;
-	color: var(--text-muted);
-}
-@media (max-width: 768px) { .scroll-indicator { display: none; } }
 
 /* ── Tech Section ──────────────────────────── */
 .tech-section {
@@ -564,9 +549,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .tech-row-group { padding: 16px 0 4px; }
 .row-label {
 	display: block;
-	font-size: 9px;
-	letter-spacing: 2px;
-	text-transform: uppercase;
+	font-size: 13px;
 	color: var(--text-muted);
 	padding: 0 24px 10px;
 }
@@ -613,13 +596,11 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 /* ── Projects ──────────────────────────────── */
 .projects-section { padding: 80px 0; }
 .section-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:16px; }
-.section-eyebrow { font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px; }
 .section-header h2 { margin: 0; }
 .section-link { display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--text-secondary);border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .2s,border-color .2s; }
 .section-link:hover { color:var(--text);border-color:var(--text-secondary); }
 .projects-list { display:flex;flex-direction:column; }
-.project-row { display:grid;grid-template-columns:56px 1fr 420px;gap:40px;align-items:start;padding:48px 0; }
-.project-num { font-size:13px;letter-spacing:1px;color:var(--text-muted);padding-top:4px; }
+.project-row { display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:start;padding:48px 0; }
 .project-meta { display:flex;align-items:center;gap:10px;margin-bottom:14px; }
 .project-year { font-size:11px;letter-spacing:1px;color:var(--text-muted); }
 .project-title { font-size:1.75rem;font-weight:700;letter-spacing:-.5px;margin-bottom:14px; }
@@ -629,7 +610,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	display: inline-flex;
 	align-items: center;
 	gap: 5px;
-	font-family: var(--font-mono);
+	font-family: var(--font-sans);
 	font-size: 11px;
 	padding: 4px 10px;
 	border: 1px solid color-mix(in srgb, var(--tc, #fff) 25%, transparent);
@@ -764,7 +745,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-family: var(--font-mono);
+	font-family: var(--font-sans);
 	font-size: 11px;
 	font-weight: 600;
 	color: var(--text-muted);
@@ -772,7 +753,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	letter-spacing: 0.5px;
 }
 .tcard-name { font-size: 13px; font-weight: 600; color: var(--text); margin: 0; }
-.tcard-role { font-size: 11px; color: var(--text-muted); margin: 0; font-family: var(--font-mono); letter-spacing: 0.3px; }
+.tcard-role { font-size: 11px; color: var(--text-muted); margin: 0; font-family: var(--font-sans); letter-spacing: 0.3px; }
 @media (max-width: 1024px) { .t-track-wrap { margin: 0 -40px; padding: 0 40px; } }
 @media (max-width: 900px) { .tcard { flex: 0 0 calc(80vw); } }
 @media (max-width: 640px) { .t-track-wrap { margin: 0 -20px; padding: 0 20px; } }
@@ -850,10 +831,8 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 }
 .blog-card-date {
 	display: block;
-	font-size: 10px;
-	letter-spacing: 1.5px;
+	font-size: 12px;
 	color: var(--text-muted);
-	text-transform: uppercase;
 }
 .blog-card-title {
 	font-size: 0.95rem;
@@ -874,7 +853,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	overflow: hidden;
 }
 /* ── Contact card ("Let's talk") ───────────── */
-.contact-section { padding: 80px 0 0; position: relative; }
+.contact-section { padding: 40px 0 88px; position: relative; }
 .contact-bg-text {
 	position: absolute;
 	top: 50%;
@@ -906,18 +885,19 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	margin: 14px auto 20px;
 }
 .contact-card-top {
-	padding: 0 24px 16px;
+	padding: 4px 24px 20px;
+	text-align: center;
 }
 .contact-heading {
-	font-size: 1.5rem;
+	font-size: 2.75rem;
+	line-height: 1.1;
 	font-weight: 400;
-	letter-spacing: -0.5px;
-	margin: 0 0 4px;
+	letter-spacing: -1px;
+	margin: 0 0 8px;
 }
 .contact-sub {
-	font-size: 10px;
-	letter-spacing: 2px;
-	color: var(--text-muted);
+	font-size: 16px;
+	color: var(--text-secondary);
 }
 .contact-stripe {
 	height: 1px;
@@ -944,12 +924,15 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .contact-opts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .contact-opt-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
 .contact-opt-note { font-size: 11px; letter-spacing: 0.3px; color: var(--text-muted); }
-.contact-arrow { color: var(--text-secondary); flex-shrink: 0; }
 .contact-deco {
 	position: absolute;
-	bottom: -4px; right: 8px;
+	top: 50%; right: 20px;
+	transform: translateY(-50%);
+	line-height: 0;
+	color: var(--text-secondary);
 	pointer-events: none;
 }
+.contact-deco svg { width: 26px; height: 26px; stroke-width: 1.6; opacity: 1; }
 .contact-socials {
 	display: flex;
 	justify-content: center;
@@ -961,6 +944,15 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	transition: color 0.2s;
 }
 .contact-socials a:hover { color: var(--text); }
+
+/* Light theme: white with one thin border; blue only in the icons */
+:global(html[data-theme="light"]) .contact-card { background: #fff; border-color: #e6e6ec; box-shadow: 0 12px 32px -20px rgba(24,24,40,0.18); }
+:global(html[data-theme="light"]) .contact-card-handle { background: #e6e6ec; }
+:global(html[data-theme="light"]) .contact-stripe { background: none; border-top-color: #e6e6ec; opacity: 1; }
+:global(html[data-theme="light"]) .contact-opt { background: #fff; border: 1px solid #e6e6ec; }
+:global(html[data-theme="light"]) .contact-opt:hover { border-color: color-mix(in srgb, var(--blue) 40%, #fff); background: color-mix(in srgb, var(--blue) 3%, #fff); }
+:global(html[data-theme="light"]) .contact-deco { color: var(--blue); }
+:global(html[data-theme="light"]) .blog-card:not(:hover) { border-color: #e6e6ec; }
 
 /* ── Scroll progress line ──────────────────── */
 .scroll-progress-track {
@@ -988,7 +980,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	.hero-portrait-wrap { display: flex; }
 	.hero-portrait { max-width: 200px; aspect-ratio: 1/1; border-radius: 50%; object-position: top; }
 	.sq { display: none; }
-	.project-row { grid-template-columns: 40px 1fr; }
+	.project-row { grid-template-columns: 1fr; gap: 32px; }
 	.project-demo { display: none; }
 }
 @media (max-width: 1024px) {
@@ -1002,8 +994,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 }
 @media (max-width: 480px) {
 	.hero { min-height: calc(100svh - 60px); }
-	.project-row { grid-template-columns: 1fr; }
-	.project-num { display: none; }
 	.contact-opts-row { grid-template-columns: 1fr; }
 }
 </style>

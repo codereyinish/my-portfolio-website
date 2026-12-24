@@ -1,0 +1,223 @@
+---
+// SaveAndRead story, on a 13s loop while in view: type a query, press Enter,
+// read the saves, embed them, ask over MCP, show the matching video and post.
+// Used on the homepage and the projects page.
+---
+
+<div class="project-demo plays-in-view">
+	<div class="demo-chrome">
+		<span class="chrome-dot" style="background:#ff5f56"></span>
+		<span class="chrome-dot" style="background:#febc2e"></span>
+		<span class="chrome-dot" style="background:#28c840"></span>
+		<span class="chrome-url">saveandread · search</span>
+	</div>
+	<div class="demo-screen sr-screen">
+		<div class="sr-search">
+			<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+			<span class="sr-query">how do I make AI remember things</span>
+			<span class="sr-enter"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 5v6a3 3 0 01-3 3H5"/><path d="M9 10l-4 4 4 4"/></svg></span>
+		</div>
+
+		<div class="sr-stage">
+			<div class="sr-steps">
+				<div class="sr-line"><span></span></div>
+				<div class="sr-step sr-step-1">
+					<span class="sr-icon sr-icon-saves">
+						<svg width="21" height="21" viewBox="0 0 24 24" fill="#ff0033"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+						<svg width="17" height="17" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+					</span>
+					<span class="sr-label">Your saves</span>
+				</div>
+				<div class="sr-step sr-step-2">
+					<span class="sr-icon">
+						<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 3v17h17"/><path d="M4 20L13 9" stroke-dasharray="2 2.6"/><g fill="currentColor" stroke="none"><circle cx="14" cy="8" r="2"/><circle cx="18.5" cy="6" r="1.5"/><circle cx="18" cy="11" r="1.5"/><circle cx="9" cy="15.5" r="1.3" opacity=".45"/><circle cx="16.5" cy="16.5" r="1.3" opacity=".45"/></g></svg>
+					</span>
+					<span class="sr-label">Embeddings</span>
+				</div>
+				<div class="sr-step sr-step-3">
+					<span class="sr-icon">
+						<svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245"/></svg>
+					</span>
+					<span class="sr-label">MCP</span>
+				</div>
+			</div>
+
+			<div class="sr-results">
+				<div class="sr-card sr-card-1">
+					<div class="sr-thumb">
+						<span class="sr-thumb-text">Give your AI<br/><b>a memory</b></span>
+						<span class="sr-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></span>
+						<span class="sr-time">12:04</span>
+					</div>
+					<div class="sr-title">
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="#ff0033"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+						<span>Long-term memory for LLM agents</span>
+					</div>
+				</div>
+				<div class="sr-card sr-card-2">
+					<div class="sr-poster">
+						<svg class="sr-avatar" viewBox="0 0 48 48" aria-hidden="true">
+							<rect width="48" height="48" fill="#bcd3ea"/>
+							<path d="M6 48c1-10 8-14 18-14s17 4 18 14z" fill="#24476b"/>
+							<path d="M19 28h10v7c0 3-10 3-10 0z" fill="#d79a72"/>
+							<path d="M19.500 34.500L24 41l4.500-6.500 3 1.500L24 48l-7.500-12z" fill="#fff"/>
+							<ellipse cx="24" cy="21" rx="8.500" ry="10" fill="#e8b08a"/>
+							<path d="M14.500 21c-1.500-9 3-14 10-14 7 0 10.500 5 9 14-1-4-2.500-6.500-4-7.500-4 2-9 2-12 .5-1.500 1.500-2.500 4-3 7z" fill="#2d211c"/>
+							<path d="M20.500 25.500c2 2.200 5 2.200 7 0" fill="none" stroke="#8d4f35" stroke-width="1.300" stroke-linecap="round"/>
+							<circle cx="20.700" cy="20.500" r="1" fill="#2d211c"/><circle cx="27.300" cy="20.500" r="1" fill="#2d211c"/>
+						</svg>
+						<span class="sr-name"><i></i><i></i></span>
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="#0a66c2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+					</div>
+					<p class="sr-post">Your chatbot forgets every conversation. Here is how we fixed ours.</p>
+					<svg class="sr-photo" viewBox="0 0 200 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+						<rect width="200" height="84" fill="#f6c9a0"/>
+						<circle cx="146" cy="30" r="15" fill="#fff1d6"/>
+						<path d="M-10 62L34 26l26 22 24-30 44 40 26-18 60 40v20H-10z" fill="#b9697a"/>
+						<path d="M-10 74l40-24 34 18 38-22 42 24 30-14 40 18v20H-10z" fill="#6b3f63"/>
+						<path d="M-10 84c50-16 90-10 120-6s70 0 100-8v24H-10z" fill="#33254a"/>
+					</svg>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.demo-screen { padding: 16px; min-height: 220px; }
+	.sr-screen { --t: 13s; display: flex; flex-direction: column; gap: 14px; }
+
+	.sr-search {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 8px 8px 8px 14px;
+		border: 1px solid var(--border-light);
+		border-radius: 8px;
+		background: var(--surface2);
+		color: var(--text-muted);
+	}
+	.sr-search > svg { flex-shrink: 0; }
+	.sr-query { font-size: 13px; color: var(--text); white-space: nowrap; clip-path: inset(0 100% 0 0); }
+	.sr-enter {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px; height: 28px;
+		margin-left: auto;
+		border-radius: 6px;
+		border: 1px solid var(--border-light);
+		color: var(--text-secondary);
+		flex-shrink: 0;
+	}
+
+	/* Steps and results share the same space */
+	.sr-stage { display: grid; }
+	.sr-stage > * { grid-area: 1 / 1; }
+
+	.sr-steps { position: relative; display: flex; align-self: center; opacity: 0; }
+	.sr-line { position: absolute; top: 25px; left: 16.6%; right: 16.6%; height: 2px; background: var(--border-light); }
+	.sr-line span { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+	.sr-step { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+	.sr-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		height: 52px;
+		min-width: 52px;
+		border-radius: 13px;
+		background: var(--surface2);
+		color: var(--text);
+		box-shadow: 0 0 0 1px var(--border);
+	}
+	.sr-icon-saves { padding: 0 11px; }
+	.sr-label { font-size: 12px; color: var(--text-secondary); }
+
+	.sr-results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.sr-card { padding: 8px; border-radius: 10px; background: var(--surface2); opacity: 0; }
+	.sr-thumb {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		padding: 12px;
+		border-radius: 6px;
+		overflow: hidden;
+		background: #16213a;
+	}
+	.sr-thumb-text { display: block; font-size: 15px; font-weight: 700; line-height: 1.15; color: #fff; }
+	.sr-thumb-text b { color: #ffd23f; }
+	.sr-play {
+		position: absolute;
+		left: 10px; bottom: 9px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px; height: 21px;
+		border-radius: 6px;
+		background: #ff0033;
+	}
+	.sr-time {
+		position: absolute;
+		right: 7px; bottom: 7px;
+		padding: 1px 5px;
+		border-radius: 4px;
+		background: rgba(0,0,0,0.75);
+		color: #fff;
+		font-size: 10.5px;
+		font-variant-numeric: tabular-nums;
+	}
+	.sr-title { display: flex; gap: 7px; padding: 9px 4px 3px; font-size: 12.5px; font-weight: 500; line-height: 1.35; color: var(--text); }
+	.sr-title svg { flex-shrink: 0; margin-top: 1px; }
+	.sr-card-2 { padding: 12px; display: flex; flex-direction: column; }
+	.sr-poster { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; }
+	.sr-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
+	.sr-name { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+	.sr-name i { height: 5px; width: 70%; border-radius: 3px; background: var(--border-light); }
+	.sr-name i + i { width: 45%; opacity: 0.6; }
+	.sr-post { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+	.sr-photo { display: block; width: 100%; flex: 1 1 60px; height: 60px; min-height: 60px; margin-top: 9px; border-radius: 6px; }
+
+	/* The loop only runs while the demo is on screen */
+	.project-demo.in-view .sr-query   { animation: sr-type  var(--t) infinite; }
+	.project-demo.in-view .sr-enter   { animation: sr-press var(--t) infinite; }
+	.project-demo.in-view .sr-steps   { animation: sr-steps var(--t) infinite; }
+	.project-demo.in-view .sr-line span { animation: sr-line var(--t) infinite; }
+	.project-demo.in-view .sr-step-1 :is(svg, .sr-label) { animation: sr-one   var(--t) infinite; }
+	.project-demo.in-view .sr-step-2 :is(svg, .sr-label) { animation: sr-two   var(--t) infinite; }
+	.project-demo.in-view .sr-step-3 :is(svg, .sr-label) { animation: sr-three var(--t) infinite; }
+	.project-demo.in-view .sr-card-1  { animation: sr-card  var(--t) infinite; }
+	.project-demo.in-view .sr-card-2  { animation: sr-card-late var(--t) infinite; }
+
+	@keyframes sr-type {
+		0%, 1.5%   { clip-path: inset(0 100% 0 0); animation-timing-function: steps(32); }
+		11.5%, 98% { clip-path: inset(0 0 0 0); opacity: 1; }
+		100%     { clip-path: inset(0 0 0 0); opacity: 0; }
+	}
+	@keyframes sr-press {
+		0%, 13.1%  { transform: none; background: transparent; color: var(--text-secondary); }
+		14.6%, 16.2% { transform: scale(0.88); background: var(--blue); color: #fff; }
+		19.2%, 100% { transform: none; background: transparent; color: var(--text-secondary); }
+	}
+	@keyframes sr-steps { 0%, 16.9% { opacity: 0; } 19.2%, 40.8% { opacity: 1; } 43.1%, 100% { opacity: 0; } }
+	@keyframes sr-line  { 0%, 22.3% { transform: scaleX(0); } 26.2%, 30% { transform: scaleX(0.5); } 33.8%, 100% { transform: scaleX(1); } }
+	@keyframes sr-one   { 0%, 16.9% { opacity: 0.35; } 19.2%, 100% { opacity: 1; } }
+	@keyframes sr-two   { 0%, 24.6% { opacity: 0.35; } 26.9%, 100% { opacity: 1; } }
+	@keyframes sr-three { 0%, 32.3% { opacity: 0.35; } 34.6%, 100% { opacity: 1; } }
+	@keyframes sr-card      { 0%, 43.1% { opacity: 0; transform: translateY(8px); } 46.2%, 98% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+	@keyframes sr-card-late { 0%, 45.4% { opacity: 0; transform: translateY(8px); } 48.5%, 98% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+	@media (prefers-reduced-motion: reduce) {
+		.project-demo .sr-screen * { animation: none !important; }
+		.sr-query { clip-path: none; }
+		.sr-card { opacity: 1; }
+	}
+	@media (max-width: 480px) {
+		.sr-thumb { padding: 9px; }
+		.sr-thumb-text { font-size: 12.5px; }
+		.sr-play { width: 24px; height: 17px; left: 8px; bottom: 7px; }
+	}
+</style>
+
+<script>
+	import '../scripts/play-in-view';
+</script>
