@@ -244,32 +244,21 @@ li { margin-bottom: 0.3em; }
 	clip:rect(1px,1px,1px,1px); clip-path:inset(50%); white-space:nowrap;
 }
 
-/* ── Project demo window frame (light theme) ────────
-   Shared here because the demos are components, so page-scoped styles don't reach them. */
+/* Project labels use the site font, not the monospaced one */
+.project-row .badge { font-family: var(--font-sans); }
+
+/* ── Project demo card (light theme) ────────────────
+   Same look as the tech stack card. Lives here because the demos are
+   components, so page-scoped styles don't reach them. */
 html[data-theme="light"] .project-demo {
 	border: 1px solid var(--border);
-	border-radius: 14px;
+	border-radius: 20px;
 	overflow: hidden;
-	background: var(--surface);
-	transition: border-color 0.3s, box-shadow 0.3s;
+	background: var(--bg);
+	transition: border-color 0.3s;
 }
 html[data-theme="light"] .project-demo:has(+ .project-meta-box) { margin-bottom: 16px; }
-html[data-theme="light"] .project-row:hover .project-demo {
-	border-color: var(--border-light);
-	box-shadow: 0 8px 24px rgba(24,24,27,0.10);
-}
-html[data-theme="light"] .demo-chrome {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	padding: 10px 14px;
-	border-bottom: 1px solid var(--border);
-	background: var(--surface2);
-}
-html[data-theme="light"] .chrome-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-html[data-theme="light"] .chrome-url {
-	font-size: 11px;
-	color: var(--text-muted);
-	margin-left: 6px;
-	letter-spacing: 0.3px;
-}
+html[data-theme="light"] .project-row:hover .project-demo { border-color: var(--border-light); }
+html[data-theme="light"] .demo-chrome { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+html[data-theme="light"] .chrome-dot { display: none; }
+html[data-theme="light"] .chrome-url { font-size: 13px; font-weight: 500; color: var(--text-secondary); }

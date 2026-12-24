@@ -38,7 +38,7 @@ const ICONS: Record<string, string> = {
 			<span class="chrome-dot" style="background:#ff5f56"></span>
 			<span class="chrome-dot" style="background:#febc2e"></span>
 			<span class="chrome-dot" style="background:#28c840"></span>
-			<span class="chrome-url mono">{title}</span>
+			<span class="chrome-url">{title}</span>
 		</div>
 	)}
 	<div class="flow-screen">
@@ -48,12 +48,12 @@ const ICONS: Record<string, string> = {
 				{nodes.map((n) => (
 					<div class={`flow-node${n.active ? ' active' : ''}`}>
 						<span class="flow-icon" set:html={ICONS[n.icon] ?? ICONS.globe} />
-						<span class="flow-label mono">{n.label}</span>
+						<span class="flow-label">{n.label}</span>
 					</div>
 				))}
 			</div>
 		</div>
-		<div class="flow-caption mono">{caption}</div>
+		<div class="flow-caption">{caption}</div>
 	</div>
 </div>
 
