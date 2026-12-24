@@ -269,7 +269,7 @@ html[data-theme="light"] .project-demo {
 	overflow: hidden;
 	background: color-mix(in srgb, var(--accent) 9%, #fff);
 }
-html[data-theme="light"] .project-row:nth-of-type(2) .project-demo { --accent: #2e5aac; }
+html[data-theme="light"] .project-row:nth-of-type(2) .project-demo { --accent: #c43d5c; }
 html[data-theme="light"] .project-row:nth-of-type(3) .project-demo { --accent: #0284a8; }
 html[data-theme="light"] .project-row:nth-of-type(4) .project-demo { --accent: #0f8a6d; }
 html[data-theme="light"] .project-row:nth-of-type(5) .project-demo { --accent: #c2700c; }
