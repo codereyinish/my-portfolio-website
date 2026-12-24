@@ -3,7 +3,7 @@
 // hovered. Used on the homepage and the projects page.
 ---
 
-<div class="project-demo">
+<div class="project-demo plays-in-view">
 	<div class="demo-chrome">
 		<span class="chrome-dot" style="background:#ff5f56"></span>
 		<span class="chrome-dot" style="background:#febc2e"></span>
@@ -68,10 +68,10 @@
 		transform: translateY(6px);
 		transition: opacity 0.5s, transform 0.5s;
 	}
-	:global(.project-row:hover) .cr-line-1 { opacity: 1; transform: none; transition-delay: 0s; }
-	:global(.project-row:hover) .cr-line-2 { opacity: 1; transform: none; transition-delay: 0.15s; }
-	:global(.project-row:hover) .cr-line-3 { opacity: 1; transform: none; transition-delay: 0.3s; }
-	:global(.project-row:hover) .cr-line-4 { opacity: 1; transform: none; transition-delay: 0.45s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .cr-line-1 { opacity: 1; transform: none; transition-delay: 0s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .cr-line-2 { opacity: 1; transform: none; transition-delay: 0.15s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .cr-line-3 { opacity: 1; transform: none; transition-delay: 0.3s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .cr-line-4 { opacity: 1; transform: none; transition-delay: 0.45s; }
 	.cr-typing { color: var(--blue) !important; }
 	.cursor { animation: blink 0.8s step-end infinite; }
 	@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
@@ -85,7 +85,7 @@
 		opacity: 0.3;
 		transition: height 0.3s, opacity 0.3s;
 	}
-	:global(.project-row:hover) .wave-bar {
+	:global(:is(.project-row:hover, .project-demo.in-view)) .wave-bar {
 		opacity: 0.7;
 		animation: wave-anim 0.8s ease-in-out infinite alternate;
 	}
@@ -95,3 +95,7 @@
 	}
 	.cr-timer { font-size: 11px; color: var(--text-muted); }
 </style>
+
+<script>
+	import '../scripts/play-in-view';
+</script>

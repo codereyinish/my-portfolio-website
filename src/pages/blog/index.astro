@@ -36,7 +36,6 @@ function readTime(body: string | undefined) {
 
 			<!-- ── Centered hero ── -->
 			<div class="blog-hero animate-fadeInDown">
-				<p class="eyebrow mono">Writing</p>
 				<h1>Thoughts &amp; <span class="serif">Writing</span></h1>
 				<p class="hero-sub">Essays, experiments, and notes on software, AI, and building things.</p>
 			</div>
@@ -98,9 +97,9 @@ function readTime(body: string | undefined) {
 										<p class="post-desc">{post.data.description}</p>
 									)}
 									<div class="post-meta">
-										<span class="post-date mono"><FormattedDate date={post.data.pubDate} /></span>
+										<span class="post-date"><FormattedDate date={post.data.pubDate} /></span>
 										<span class="meta-sep">·</span>
-										<span class="post-read mono">{readTime(post.body)}</span>
+										<span class="post-read">{readTime(post.body)}</span>
 									</div>
 								</div>
 							</a>
@@ -109,7 +108,7 @@ function readTime(body: string | undefined) {
 				</div>
 
 				<div class="empty-state" id="empty-state" style="display:none">
-					<p class="mono">No posts found.</p>
+					<p>No posts found.</p>
 				</div>
 			</div>
 
@@ -126,13 +125,6 @@ function readTime(body: string | undefined) {
 	text-align: center;
 	padding: 40px 24px 32px;
 	position: relative;
-}
-.eyebrow {
-	font-size: 11px;
-	letter-spacing: 2.5px;
-	text-transform: uppercase;
-	color: var(--text-muted);
-	margin-bottom: 12px;
 }
 h1 {
 	font-size: clamp(2rem, 4vw, 3rem);
@@ -343,14 +335,12 @@ kbd {
 }
 .post-tag-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .post-tag {
-	font-family: var(--font-mono);
-	font-size: 10px;
-	letter-spacing: 0.5px;
+	font-family: var(--font-sans);
+	font-size: 13px;
 	color: var(--text-muted);
 	border: 1px solid var(--border);
 	border-radius: 4px;
 	padding: 2px 8px;
-	text-transform: uppercase;
 }
 .post-title {
 	font-size: 1rem;

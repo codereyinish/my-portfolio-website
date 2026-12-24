@@ -62,12 +62,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 					</div>
 				</div>
 			</div>
-			<div class="scroll-indicator" aria-hidden="true">
-				<div class="scroll-line">
-					<div class="scroll-dot"></div>
-				</div>
-				<span class="scroll-label mono">scroll</span>
-			</div>
 		</section>
 
 		<!-- ═══ TECH STACK (canvas net + scrolling badges) ═ -->
@@ -77,13 +71,12 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 				<div class="container">
 					<div class="tech-card">
 						<div class="tech-card-header">
-							<p class="section-eyebrow mono">Tech Stack</p>
 							<h2 class="tech-card-h2">Tools I ship <span class="serif">production code</span> with</h2>
 						</div>
 
 						<!-- Languages -->
 						<div class="tech-row-group">
-							<span class="row-label mono">Languages</span>
+							<span class="row-label">Languages</span>
 							<div class="marquee-row">
 								<div class="marquee-track" style="--dur:32s">
 									{[...langBadges, ...langBadges].map(name => (
@@ -98,7 +91,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 						<!-- Frameworks & Tools -->
 						<div class="tech-row-group">
-							<span class="row-label mono">Frameworks &amp; Tools</span>
+							<span class="row-label">Frameworks &amp; Tools</span>
 							<div class="marquee-row marquee-reverse">
 								<div class="marquee-track" style="--dur:40s">
 									{[...frameBadges, ...frameBadges].map(name => (
@@ -113,7 +106,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 
 						<!-- AI / ML -->
 						<div class="tech-row-group">
-							<span class="row-label mono">AI &amp; ML</span>
+							<span class="row-label">AI &amp; ML</span>
 							<div class="marquee-row">
 								<div class="marquee-track" style="--dur:36s">
 									{[...aimlBadges, ...aimlBadges].map(name => (
@@ -135,7 +128,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 			<div class="container">
 				<div class="section-header">
 					<div>
-						<p class="section-eyebrow mono">Case Studies</p>
 						<h2>Selected <span class="serif">Work</span></h2>
 					</div>
 					<a href="/projects" class="section-link">
@@ -292,7 +284,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 		<div class="container">
 			<div class="testimonials-header">
 				<div>
-					<p class="section-eyebrow mono">Testimonials</p>
 					<h2>What people say <span class="serif">about me</span></h2>
 				</div>
 				<div class="t-nav">
@@ -376,7 +367,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 				<div class="container">
 					<div class="section-header">
 						<div>
-							<p class="section-eyebrow mono">Writing</p>
 							<h2>Recent <span class="serif">Articles</span></h2>
 						</div>
 						<a href="/blog" class="section-link">
@@ -397,7 +387,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 										</div>
 									)}
 									<div class="blog-card-body">
-										<span class="blog-card-date mono"><FormattedDate date={post.data.pubDate} /></span>
+										<span class="blog-card-date"><FormattedDate date={post.data.pubDate} /></span>
 										<h3 class="blog-card-title">{post.data.title}</h3>
 										{post.data.description && <p class="blog-card-desc">{post.data.description}</p>}
 									</div>
@@ -418,7 +408,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 					<div class="contact-card-top">
 						<div>
 							<h2 class="serif contact-heading">Let's talk</h2>
-							<p class="mono contact-sub">OPEN TO PROJECTS &amp; COLLABORATIONS</p>
+							<p class="contact-sub">Open to projects &amp; collaborations</p>
 						</div>
 					</div>
 					<div class="contact-stripe"></div>
@@ -426,7 +416,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 						<a href="mailto:manishbista.ai@gmail.com" class="contact-opt contact-opt-wide">
 							<div>
 								<p class="contact-opt-title">Send me a message</p>
-								<p class="mono contact-opt-note">I reply within a day</p>
+								<p class="contact-opt-note">I reply within a day</p>
 							</div>
 							<svg class="contact-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
 							<div class="contact-deco contact-deco-mail">
@@ -436,7 +426,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 						<a href="/contact" class="contact-opt">
 							<div>
 								<p class="contact-opt-title">Schedule a call</p>
-								<p class="mono contact-opt-note">30 min · video or phone</p>
+								<p class="contact-opt-note">30 min · video or phone</p>
 							</div>
 							<div class="contact-deco contact-deco-cal">
 								<svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24" opacity="0.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -475,7 +465,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .hero-ghost { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:8px; font-family:var(--font-sans); font-size:14px; font-weight:500; color:var(--text-secondary); background:transparent; border:none; cursor:pointer; transition:color 0.2s; text-decoration:none; }
 .hero-ghost:hover { color:var(--text); }
 .stat-num { font-family:var(--font-sans);font-size:1.4rem;font-weight:700;color:var(--text);line-height:1; }
-.stat-label { font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:.5px;text-transform:uppercase; }
+.stat-label { font-family:var(--font-sans);font-size: 13px;color:var(--text-muted); }
 .stat-divider { width:1px;height:36px;background:var(--border); }
 .hero-portrait-wrap { position:relative; display:flex; justify-content:center; align-items:center; }
 .hero-portrait { width:100%; max-width:460px; aspect-ratio:4/5; object-fit:cover; object-position:top; display:block; }
@@ -485,50 +475,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .sq-2 { width:44px; height:44px; top:22%; right:-2%; }
 .sq-3 { width:64px; height:64px; bottom:20%; left:2%; }
 .sq-4 { width:36px; height:36px; bottom:8%; left:8%; }
-
-/* ── Scroll indicator ──────────────────────── */
-.scroll-indicator {
-	position: absolute;
-	bottom: 36px;
-	left: 50%;
-	transform: translateX(-50%);
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 8px;
-}
-.scroll-line {
-	width: 1px;
-	height: 56px;
-	background: var(--border);
-	position: relative;
-	overflow: hidden;
-	border-radius: 1px;
-}
-.scroll-dot {
-	position: absolute;
-	top: -8px;
-	left: 50%;
-	transform: translateX(-50%);
-	width: 1px;
-	height: 18px;
-	background: var(--text-muted);
-	border-radius: 1px;
-	animation: scroll-drop 1.8s ease-in-out infinite;
-}
-@keyframes scroll-drop {
-	0%   { top: -18px; opacity: 0; }
-	20%  { opacity: 1; }
-	80%  { opacity: 1; }
-	100% { top: 56px; opacity: 0; }
-}
-.scroll-label {
-	font-size: 9px;
-	letter-spacing: 2.5px;
-	text-transform: uppercase;
-	color: var(--text-muted);
-}
-@media (max-width: 768px) { .scroll-indicator { display: none; } }
 
 /* ── Tech Section ──────────────────────────── */
 .tech-section {
@@ -566,9 +512,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .tech-row-group { padding: 16px 0 4px; }
 .row-label {
 	display: block;
-	font-size: 9px;
-	letter-spacing: 2px;
-	text-transform: uppercase;
+	font-size: 13px;
 	color: var(--text-muted);
 	padding: 0 24px 10px;
 }
@@ -615,7 +559,6 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 /* ── Projects ──────────────────────────────── */
 .projects-section { padding: 80px 0; }
 .section-header { display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:16px; }
-.section-eyebrow { font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px; }
 .section-header h2 { margin: 0; }
 .section-link { display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--text-secondary);border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .2s,border-color .2s; }
 .section-link:hover { color:var(--text);border-color:var(--text-secondary); }
@@ -766,7 +709,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-family: var(--font-mono);
+	font-family: var(--font-sans);
 	font-size: 11px;
 	font-weight: 600;
 	color: var(--text-muted);
@@ -774,7 +717,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	letter-spacing: 0.5px;
 }
 .tcard-name { font-size: 13px; font-weight: 600; color: var(--text); margin: 0; }
-.tcard-role { font-size: 11px; color: var(--text-muted); margin: 0; font-family: var(--font-mono); letter-spacing: 0.3px; }
+.tcard-role { font-size: 11px; color: var(--text-muted); margin: 0; font-family: var(--font-sans); letter-spacing: 0.3px; }
 @media (max-width: 1024px) { .t-track-wrap { margin: 0 -40px; padding: 0 40px; } }
 @media (max-width: 900px) { .tcard { flex: 0 0 calc(80vw); } }
 @media (max-width: 640px) { .t-track-wrap { margin: 0 -20px; padding: 0 20px; } }
@@ -852,10 +795,8 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 }
 .blog-card-date {
 	display: block;
-	font-size: 10px;
-	letter-spacing: 1.5px;
+	font-size: 12px;
 	color: var(--text-muted);
-	text-transform: uppercase;
 }
 .blog-card-title {
 	font-size: 0.95rem;
@@ -917,8 +858,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	margin: 0 0 4px;
 }
 .contact-sub {
-	font-size: 10px;
-	letter-spacing: 2px;
+	font-size: 13px;
 	color: var(--text-muted);
 }
 .contact-stripe {
