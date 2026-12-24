@@ -389,11 +389,13 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 							const accent = accents[i % accents.length];
 							return (
 								<a href={`/blog/${post.id}/`} class="blog-card" style={`--accent:${accent}`}>
-									<div class="blog-card-img-wrap">
-										<div class="blog-card-img" style={(() => { const img = post.data.thumbnail ?? post.data.heroImage; return img ? `background-image:url('${img}')` : ''; })()}></div>
-										<div class="blog-card-sketch"></div>
-										<div class="blog-card-accent"></div>
-									</div>
+									{(post.data.thumbnail ?? post.data.heroImage) && (
+										<div class="blog-card-img-wrap">
+											<div class="blog-card-img" style={`background-image:url('${post.data.thumbnail ?? post.data.heroImage}')`}></div>
+											<div class="blog-card-sketch"></div>
+											<div class="blog-card-accent"></div>
+										</div>
+									)}
 									<div class="blog-card-body">
 										<span class="blog-card-date mono"><FormattedDate date={post.data.pubDate} /></span>
 										<h3 class="blog-card-title">{post.data.title}</h3>
