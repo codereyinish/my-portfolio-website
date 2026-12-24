@@ -16,7 +16,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 			<div class="container">
 				<div class="page-header animate-fadeInDown">
 					<h1>Résumé</h1>
-					<p class="page-sub">AI engineer building production speech and ML systems — real-time transcription, serverless GPU inference, and the cloud infrastructure they run on.</p>
+					<p class="page-sub">AI engineer building production speech and ML systems — real-time transcription, serverless GPU inference, and the cloud infrastructure they run on. Two years shipping and operating software with live users.</p>
 					<div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
 						<a href="/manish_bista_resume.pdf" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-flex">
 							View Resume
@@ -40,20 +40,6 @@ import { TECH_ICONS } from '../lib/techIcons';
 								<div class="resume-item">
 									<div class="item-header">
 										<div>
-											<h3 class="item-role">Founder</h3>
-											<p class="item-org">ClassRec · classrec.com</p>
-										</div>
-										<span class="item-date">Jan 2026 – Present</span>
-									</div>
-									<ul class="item-bullets">
-										<li>Built and deployed a full-stack web app enabling students to upload or live-record lectures and receive AI-generated transcripts</li>
-										<li>Eliminated ~30% of hallucinated transcript segments by integrating Silero VAD via ONNX Runtime for silence detection before passing audio to Whisper</li>
-										<li>Deployed faster-whisper large-v3 on Modal serverless GPU (T4), cutting per-lecture inference cost ~65% vs OpenAI Whisper API while improving accuracy on accented speech</li>
-									</ul>
-								</div>
-								<div class="resume-item">
-									<div class="item-header">
-										<div>
 											<h3 class="item-role">AI Engineer</h3>
 											<p class="item-org">TalentSathi (Freelance) · Kathmandu, Nepal · Remote</p>
 										</div>
@@ -62,6 +48,33 @@ import { TECH_ICONS } from '../lib/techIcons';
 									<ul class="item-bullets">
 										<li>Built a classifier that flags bot and fraudulent applications before they reach human reviewers, filtering spam out of the recruiter queue</li>
 										<li>Automated first-pass candidate screening, cutting review time from 1 hour to 10 minutes per 100 applications</li>
+									</ul>
+								</div>
+								<div class="resume-item">
+									<div class="item-header">
+										<div>
+											<h3 class="item-role">Founder</h3>
+											<p class="item-org">ClassRec · classrec.com</p>
+										</div>
+										<span class="item-date">Jan 2026 – Present</span>
+									</div>
+									<ul class="item-bullets">
+										<li>Built and deployed a full-stack web app that turns live or uploaded lectures into AI-generated transcripts</li>
+										<li>Eliminated ~30% of hallucinated transcript segments by integrating Silero VAD via ONNX Runtime for silence detection before passing audio to Whisper</li>
+										<li>Deployed faster-whisper large-v3 on Modal serverless GPU (T4), cutting per-lecture inference cost ~65% vs OpenAI Whisper API while improving accuracy on accented speech</li>
+									</ul>
+								</div>
+								<div class="resume-item">
+									<div class="item-header">
+										<div>
+											<h3 class="item-role">Creator</h3>
+											<p class="item-org">SaveAndRead · <a href="https://chromewebstore.google.com/detail/mgpnlckhaekclpbkeecdjfpgoneepndd" target="_blank" rel="noopener">Chrome Web Store</a></p>
+										</div>
+										<span class="item-date">Dec 2026 – Present</span>
+									</div>
+									<ul class="item-bullets">
+										<li>Published a Chrome extension that runs semantic search locally over saved YouTube videos and LinkedIn posts</li>
+										<li>Tested a cross-encoder reranker with an LLM judge: recall@10 rose from 81% to 92% on 48 LinkedIn queries</li>
 									</ul>
 								</div>
 								<div class="resume-item">
@@ -90,6 +103,7 @@ import { TECH_ICONS } from '../lib/techIcons';
 										</div>
 										<span class="item-date">May 2026</span>
 									</div>
+									<p class="item-course">Relevant coursework: Advanced Computer Programming · Data Structures &amp; Algorithms · Software Engineering · Linear Algebra · Probability &amp; Statistics</p>
 								</div>
 							</div>
 						</section>
@@ -131,9 +145,8 @@ import { TECH_ICONS } from '../lib/techIcons';
 										<span class="item-date">2024</span>
 									</div>
 									<ul class="item-bullets">
-										<li>Fine-tuned LLM that generates context-aware replies to YouTube comments</li>
+										<li>Fine-tuned an LLM on a custom YouTube comment dataset to generate context-aware replies</li>
 										<li>Quantized Mistral-7B with QLoRA, cutting model size ~75% and enabling CPU inference on a 16GB MacBook</li>
-										<li>Parameter-efficient fine-tuning (QLoRA/PEFT) on a custom YouTube comment dataset</li>
 									</ul>
 								</div>
 							</div>
@@ -229,6 +242,8 @@ import { TECH_ICONS } from '../lib/techIcons';
 	}
 	.item-role { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.2px; margin-bottom: 3px; }
 	.item-org { font-size: 13px; color: var(--text-secondary); margin: 0; }
+	.item-org a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+	.item-course { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
 	.item-date { font-size: 11px; letter-spacing: 0.5px; color: var(--text-muted); white-space: nowrap; padding-top: 3px; }
 	.item-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 5px; }
 	.item-bullets li {
