@@ -300,5 +300,19 @@ html[data-theme="light"] .project-demo .mb-stage { background: #fff; }
 	46%, 50% { left: 100%; opacity: 1; }
 }
 
+/* ── Testimonials (light theme): the project panels' tints, one per person ── */
+html[data-theme="light"] .tcard {
+	--accent: #5457d6;
+	background: color-mix(in srgb, var(--accent) 8%, #fff);
+	border-color: transparent;
+}
+html[data-theme="light"] .tcard:nth-child(5n+2) { --accent: #0284a8; }
+html[data-theme="light"] .tcard:nth-child(5n+3) { --accent: #c2700c; }
+html[data-theme="light"] .tcard:nth-child(5n+4) { --accent: #0f8a6d; }
+html[data-theme="light"] .tcard:nth-child(5n+5) { --accent: #2e5aac; }
+html[data-theme="light"] .tcard:hover { border-color: color-mix(in srgb, var(--accent) 35%, #fff); }
+html[data-theme="light"] .tcard .tcard-person { border-top-color: color-mix(in srgb, var(--accent) 20%, #fff); }
+html[data-theme="light"] .tcard .tcard-avatar { background: var(--accent); border-color: transparent; color: #fff; }
+
 /* Tag text dark enough to read on white, still in its own colour */
 html[data-theme="light"] .project-row .tech-tag { color: color-mix(in srgb, var(--tc, #4b4b52) 62%, #000); }
