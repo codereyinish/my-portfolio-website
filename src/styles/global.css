@@ -156,6 +156,7 @@ html[data-theme="light"] .serif {
 	border: 1px solid var(--text);
 }
 .btn-primary:hover { opacity: 0.88; }
+html[data-theme="light"] .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .btn-outline {
 	background: transparent;
 	color: var(--text-secondary);

@@ -464,6 +464,8 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
 .hero-ghost { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:8px; font-family:var(--font-sans); font-size:14px; font-weight:500; color:var(--text-secondary); background:transparent; border:none; cursor:pointer; transition:color 0.2s; text-decoration:none; }
 .hero-ghost:hover { color:var(--text); }
+:global(html[data-theme="light"]) .hero-ghost { border:1px solid var(--border-light); }
+:global(html[data-theme="light"]) .hero-ghost:hover { border-color:var(--text-secondary); }
 .stat-num { font-family:var(--font-sans);font-size:1.4rem;font-weight:700;color:var(--text);line-height:1; }
 .stat-label { font-family:var(--font-sans);font-size: 13px;color:var(--text-muted); }
 .stat-divider { width:1px;height:36px;background:var(--border); }
