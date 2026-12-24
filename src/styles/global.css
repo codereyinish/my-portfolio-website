@@ -255,64 +255,81 @@ li { margin-bottom: 0.3em; }
 	clip:rect(1px,1px,1px,1px); clip-path:inset(50%); white-space:nowrap;
 }
 
-/* ── Project demo panel (light theme) ───────────────
-   A soft tint of the project's own colour with ink-dark icons. Lives here
+/* ── Project demo panel ───────────────
+   A soft tint of the project's own colour on white or near-black. Lives here
    because the demos are components, so page-scoped styles don't reach them. */
-html[data-theme="light"] .project-demo {
-	--accent: #5457d6;
-	--surface2: #ffffff;
-	--border: color-mix(in srgb, var(--accent) 18%, #fff);
-	--border-light: color-mix(in srgb, var(--accent) 28%, #fff);
-	--text-secondary: #333338;
+html:root .project-demo {
+	--accent: #7779d9;
+	--paper: #0a0a0c;
+	--surface2: #151518;
+	--border: #26262b;
+	--border-light: #313138;
+	--text-secondary: #c4c4cc;
+	--on-accent: #0a0a0c;
 	--blue: var(--accent);
 	border-radius: 12px;
 	overflow: hidden;
+	background: color-mix(in srgb, var(--accent) 4%, var(--paper));
+	box-shadow: inset 0 0 0 1px #202024;
+}
+html:root .project-row:nth-of-type(2) .project-demo { --accent: #6488cc; }
+html:root .project-row:nth-of-type(3) .project-demo { --accent: #4a9fb8; }
+html:root .project-row:nth-of-type(4) .project-demo { --accent: #4aa58d; }
+html:root .project-row:nth-of-type(5) .project-demo { --accent: #c08a50; }
+html:root .project-demo:has(~ .project-meta-box) { margin-bottom: 16px; }
+html:root .demo-chrome { display: none; }
+html:root .project-demo .demo-screen { padding: 22px; }
+html:root .project-demo .flow-screen { min-height: 240px; }
+
+html:root .project-demo .flow-icon { color: var(--text); border-color: transparent; }
+html:root .project-demo .flow-label { font-size: 12px; color: var(--text-secondary); }
+html:root .project-demo .flow-node.active .flow-icon {
+	color: var(--on-accent);
+	background: var(--accent);
+	box-shadow: none;
+	animation: none;
+}
+html:root .project-demo .flow-node.active .flow-label { color: var(--accent); font-weight: 600; }
+html:root .project-demo .flow-caption { font-size: 12.5px; color: var(--text-secondary); }
+html:root .project-demo .flow-rail {
+	background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, var(--paper)) 0 6px, transparent 6px 12px);
+}
+html:root .project-demo .flow-rail::before { display: none; }
+html:root .project-demo .flow-packet { background: var(--accent); box-shadow: none; animation-name: flow-packet-plain; }
+html:root .project-demo .mb-stage { background: var(--surface2); }
+html[data-theme="light"] .project-demo {
+	--accent: #5457d6;
+	--paper: #fff;
+	--surface2: #fff;
+	--border: color-mix(in srgb, var(--accent) 18%, #fff);
+	--border-light: color-mix(in srgb, var(--accent) 28%, #fff);
+	--text-secondary: #333338;
+	--on-accent: #fff;
 	background: color-mix(in srgb, var(--accent) 9%, #fff);
+	box-shadow: none;
 }
 html[data-theme="light"] .project-row:nth-of-type(2) .project-demo { --accent: #2e5aac; }
 html[data-theme="light"] .project-row:nth-of-type(3) .project-demo { --accent: #0284a8; }
 html[data-theme="light"] .project-row:nth-of-type(4) .project-demo { --accent: #0f8a6d; }
 html[data-theme="light"] .project-row:nth-of-type(5) .project-demo { --accent: #c2700c; }
-html[data-theme="light"] .project-demo:has(~ .project-meta-box) { margin-bottom: 16px; }
-html[data-theme="light"] .demo-chrome { display: none; }
-html[data-theme="light"] .project-demo .demo-screen { padding: 22px; }
-html[data-theme="light"] .project-demo .flow-screen { min-height: 240px; }
-
-html[data-theme="light"] .project-demo .flow-icon { color: var(--text); border-color: transparent; }
-html[data-theme="light"] .project-demo .flow-label { font-size: 12px; color: var(--text-secondary); }
-html[data-theme="light"] .project-demo .flow-node.active .flow-icon {
-	color: #fff;
-	background: var(--accent);
-	box-shadow: none;
-	animation: none;
-}
-html[data-theme="light"] .project-demo .flow-node.active .flow-label { color: var(--accent); font-weight: 600; }
-html[data-theme="light"] .project-demo .flow-caption { font-size: 12.5px; color: var(--text-secondary); }
-html[data-theme="light"] .project-demo .flow-rail {
-	background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, #fff) 0 6px, transparent 6px 12px);
-}
-html[data-theme="light"] .project-demo .flow-rail::before { display: none; }
-html[data-theme="light"] .project-demo .flow-packet { background: var(--accent); box-shadow: none; animation-name: flow-packet-plain; }
-html[data-theme="light"] .project-demo .mb-stage { background: #fff; }
 @keyframes flow-packet-plain {
 	0%, 100% { left: 0%; opacity: 0; }
 	8%, 92%  { opacity: 1; }
 	46%, 50% { left: 100%; opacity: 1; }
 }
 
-/* ── Testimonials (light theme): white cards, colour only in the initials ── */
-html[data-theme="light"] .tcard {
-	--accent: #5457d6;
-	background: #fff;
-	border-color: #e6e6ec;
-}
-html[data-theme="light"] .tcard:nth-child(5n+2) { --accent: #0284a8; }
-html[data-theme="light"] .tcard:nth-child(5n+3) { --accent: #c2700c; }
-html[data-theme="light"] .tcard:nth-child(5n+4) { --accent: #0f8a6d; }
-html[data-theme="light"] .tcard:nth-child(5n+5) { --accent: #2e5aac; }
+/* ── Testimonials: colour only in the initials, one per person ── */
+.tcard { --accent: #5457d6; --ink: #a5a7f5; }
+.tcard:nth-child(5n+2) { --accent: #0284a8; --ink: #67cde8; }
+.tcard:nth-child(5n+3) { --accent: #c2700c; --ink: #f0b36b; }
+.tcard:nth-child(5n+4) { --accent: #0f8a6d; --ink: #6fd6ba; }
+.tcard:nth-child(5n+5) { --accent: #2e5aac; --ink: #8fb2f0; }
+html .tcard .tcard-avatar { background: color-mix(in srgb, var(--accent) 28%, #0b0b0b); border-color: transparent; color: var(--ink); }
+html .tcard:hover { border-color: color-mix(in srgb, var(--accent) 55%, #0b0b0b); }
+html[data-theme="light"] .tcard { background: #fff; border-color: #e6e6ec; }
 html[data-theme="light"] .tcard:hover { border-color: color-mix(in srgb, var(--accent) 35%, #fff); }
 html[data-theme="light"] .tcard .tcard-person { border-top-color: #ededf2; }
-html[data-theme="light"] .tcard .tcard-avatar { background: color-mix(in srgb, var(--accent) 12%, #fff); border-color: transparent; color: color-mix(in srgb, var(--accent) 85%, #000); }
+html[data-theme="light"] .tcard .tcard-avatar { background: color-mix(in srgb, var(--accent) 12%, #fff); color: color-mix(in srgb, var(--accent) 85%, #000); }
 
 /* Tag text dark enough to read on white, still in its own colour */
 html[data-theme="light"] .project-row .tech-tag { color: color-mix(in srgb, var(--tc, #4b4b52) 62%, #000); }

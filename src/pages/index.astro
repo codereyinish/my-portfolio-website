@@ -912,14 +912,14 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	position: relative;
 	display: block;
 	padding: 16px 18px;
-	border: 1px dashed var(--border-light);
+	border: 1px solid var(--border);
 	border-radius: 12px;
 	text-decoration: none;
 	overflow: hidden;
 	transition: border-color 0.2s, background 0.2s;
 	background: var(--surface2);
 }
-.contact-opt:hover { border-color: var(--text-muted); background: rgba(255,255,255,0.04); }
+.contact-opt:hover { border-color: color-mix(in srgb, #3b82f6 55%, #0b0b0b); }
 .contact-opt-wide { display: flex; align-items: center; justify-content: space-between; }
 .contact-opts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .contact-opt-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
@@ -929,7 +929,7 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 	top: 50%; right: 20px;
 	transform: translateY(-50%);
 	line-height: 0;
-	color: var(--text-secondary);
+	color: #6ea0f8;
 	pointer-events: none;
 }
 .contact-deco svg { width: 26px; height: 26px; stroke-width: 1.6; opacity: 1; }
