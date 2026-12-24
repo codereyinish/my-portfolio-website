@@ -300,19 +300,18 @@ html[data-theme="light"] .project-demo .mb-stage { background: #fff; }
 	46%, 50% { left: 100%; opacity: 1; }
 }
 
-/* ── Testimonials (light theme): white cards, colour only in the initials ── */
-html[data-theme="light"] .tcard {
-	--accent: #5457d6;
-	background: #fff;
-	border-color: #e6e6ec;
-}
-html[data-theme="light"] .tcard:nth-child(5n+2) { --accent: #0284a8; }
-html[data-theme="light"] .tcard:nth-child(5n+3) { --accent: #c2700c; }
-html[data-theme="light"] .tcard:nth-child(5n+4) { --accent: #0f8a6d; }
-html[data-theme="light"] .tcard:nth-child(5n+5) { --accent: #2e5aac; }
+/* ── Testimonials: colour only in the initials, one per person ── */
+.tcard { --accent: #5457d6; --ink: #a5a7f5; }
+.tcard:nth-child(5n+2) { --accent: #0284a8; --ink: #67cde8; }
+.tcard:nth-child(5n+3) { --accent: #c2700c; --ink: #f0b36b; }
+.tcard:nth-child(5n+4) { --accent: #0f8a6d; --ink: #6fd6ba; }
+.tcard:nth-child(5n+5) { --accent: #2e5aac; --ink: #8fb2f0; }
+html .tcard .tcard-avatar { background: color-mix(in srgb, var(--accent) 28%, #0b0b0b); border-color: transparent; color: var(--ink); }
+html .tcard:hover { border-color: color-mix(in srgb, var(--accent) 55%, #0b0b0b); }
+html[data-theme="light"] .tcard { background: #fff; border-color: #e6e6ec; }
 html[data-theme="light"] .tcard:hover { border-color: color-mix(in srgb, var(--accent) 35%, #fff); }
 html[data-theme="light"] .tcard .tcard-person { border-top-color: #ededf2; }
-html[data-theme="light"] .tcard .tcard-avatar { background: color-mix(in srgb, var(--accent) 12%, #fff); border-color: transparent; color: color-mix(in srgb, var(--accent) 85%, #000); }
+html[data-theme="light"] .tcard .tcard-avatar { background: color-mix(in srgb, var(--accent) 12%, #fff); color: color-mix(in srgb, var(--accent) 85%, #000); }
 
 /* Tag text dark enough to read on white, still in its own colour */
 html[data-theme="light"] .project-row .tech-tag { color: color-mix(in srgb, var(--tc, #4b4b52) 62%, #000); }
