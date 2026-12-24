@@ -1,7 +1,6 @@
 ---
-// ClassRec story, on a 14s loop while in view: press the mic, keep only the
-// professor's voice, turn it into text, highlight an exam mention, flag a line
-// that wasn't clear, save the lecture. Used on the homepage and the projects page.
+// ClassRec live-transcript mockup. Animates when its ancestor .project-row is
+// hovered. Used on the homepage and the projects page.
 ---
 
 <div class="project-demo plays-in-view">
@@ -9,181 +8,92 @@
 		<span class="chrome-dot" style="background:#ff5f56"></span>
 		<span class="chrome-dot" style="background:#febc2e"></span>
 		<span class="chrome-dot" style="background:#28c840"></span>
-		<span class="chrome-url">classrec.com</span>
+		<span class="chrome-url">classrec.app</span>
 	</div>
-	<div class="demo-screen cr-screen">
-		<div class="cr-bar">
-			<span class="cr-mic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v4"/></svg></span>
-			<span class="cr-wave">
-				{Array.from({ length: 22 }).map((_, i) => <i style={`animation-delay:${(i % 7) * -0.13}s`}></i>)}
-			</span>
-			<span class="cr-status">
-				<span class="cr-rec"><i></i>Recording</span>
-				<span class="cr-saved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7"/></svg>Saved to My Lectures</span>
-			</span>
+	<div class="demo-screen classrec-screen">
+		<div class="cr-header">
+			<div class="cr-title">Live Transcript</div>
+			<span class="cr-live"><span class="live-dot"></span>REC</span>
 		</div>
-
-		<div class="cr-stage">
-			<div class="cr-steps">
-				<div class="cr-link"><span></span></div>
-				<div class="cr-step cr-step-1">
-					<span class="cr-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg></span>
-					<span class="cr-label">Lecture audio</span>
-				</div>
-				<div class="cr-step cr-step-2">
-					<span class="cr-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.6 3-6 7-6 1.3 0 2.5.3 3.5.7"/><path d="M15.5 18.5l2 2 4-4.5"/></svg></span>
-					<span class="cr-label">Professor only</span>
-				</div>
-				<div class="cr-step cr-step-3">
-					<span class="cr-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M12 5v8M9 13h6"/><path d="M5 17.5h14M5 21h9"/></svg></span>
-					<span class="cr-label">Whisper</span>
-				</div>
+		<div class="cr-lines">
+			<div class="cr-line cr-line-1">Professor: "Today we're covering neural networks..."</div>
+			<div class="cr-line cr-line-2">The architecture consists of layers...</div>
+			<div class="cr-line cr-line-3">Each neuron receives inputs weighted by...</div>
+			<div class="cr-line cr-line-4 cr-typing">Backpropagation adjusts these weights<span class="cursor">|</span></div>
+		</div>
+		<div class="cr-bar">
+			<div class="cr-waveform">
+				{Array.from({ length: 20 }).map((_, i) => (
+					<span class="wave-bar" style={`animation-delay:${i * 0.08}s`}></span>
+				))}
 			</div>
-
-			<div class="cr-lines">
-				<div class="cr-line cr-line-1"><span>Today we're covering neural networks.</span></div>
-				<div class="cr-line cr-line-2">
-					<span>Classmate talking nearby</span>
-					<b class="cr-tag">Left out</b>
-				</div>
-				<div class="cr-line cr-line-3">
-					<span>This part will be on the exam.</span>
-					<b class="cr-tag cr-tag-exam"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7L12 17.5l-5.9 3.3 1.3-6.7L2.500 9.500l6.600-.8z"/></svg>Exam</b>
-				</div>
-				<div class="cr-line cr-line-4">
-					<span>Backpropagation adjusts the weights.</span>
-					<b class="cr-tag cr-tag-flag"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4h13l-3 4.500 3 4.500H5z"/></svg>Review later</b>
-				</div>
-			</div>
+			<span class="cr-timer">12:34</span>
 		</div>
 	</div>
 </div>
 
 <style>
 	.demo-screen { padding: 16px; min-height: 220px; }
-	.cr-screen { --t: 14s; --exam: #d97706; --flag: #dc2626; --ok: #16a34a; display: flex; flex-direction: column; gap: 14px; }
-
-	.cr-bar {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		padding: 8px 14px 8px 8px;
-		border: 1px solid var(--border-light);
-		border-radius: 8px;
-		background: var(--surface2);
-	}
-	.cr-mic {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 28px; height: 28px;
-		border-radius: 50%;
-		background: var(--blue);
-		color: #fff;
-		flex-shrink: 0;
-	}
-	.cr-wave { flex: 1; display: flex; align-items: center; gap: 3px; height: 20px; overflow: hidden; }
-	.cr-wave i { width: 3px; height: 16px; border-radius: 2px; background: var(--blue); transform: scaleY(0.2); flex-shrink: 0; }
-	.cr-status { display: grid; justify-items: end; font-size: 12px; font-weight: 500; white-space: nowrap; }
-	.cr-status > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; opacity: 0; }
-	.cr-rec { color: var(--text-secondary); }
-	.cr-rec i { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; }
-	.cr-saved { color: var(--ok); }
-
-	/* Steps and transcript share the same space */
-	.cr-stage { display: grid; }
-	.cr-stage > * { grid-area: 1 / 1; min-width: 0; }
-
-	.cr-steps { position: relative; display: flex; align-self: center; opacity: 0; }
-	.cr-link { position: absolute; top: 25px; left: 16.6%; right: 16.6%; height: 2px; background: var(--border-light); }
-	.cr-link span { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left; }
-	.cr-step { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-	.cr-icon {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 52px; height: 52px;
-		border-radius: 13px;
-		background: var(--surface2);
-		color: var(--text);
-		box-shadow: 0 0 0 1px var(--border);
-	}
-	.cr-label { font-size: 12px; color: var(--text-secondary); }
-
-	.cr-lines { display: flex; flex-direction: column; gap: 6px; }
-	.cr-line {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 10px;
-		min-height: 38px;
-		padding: 6px 12px;
-		border-radius: 8px;
-		background: var(--surface2);
-		color: var(--text-secondary);
-		font-size: 12.5px;
-		line-height: 1.35;
-		opacity: 0;
-	}
-	.cr-line-2 { background: transparent; box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted); }
-	.cr-line-2 > span { text-decoration: line-through; }
-	.cr-tag {
+	.classrec-screen { display: flex; flex-direction: column; gap: 12px; }
+	.cr-header { display: flex; justify-content: space-between; align-items: center; }
+	.cr-title { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+	.cr-live {
 		display: inline-flex;
 		align-items: center;
 		gap: 5px;
-		font-size: 11.5px;
-		font-weight: 600;
-		color: var(--text-muted);
-		white-space: nowrap;
+		font-family: var(--font-sans);
+		font-size: 10px;
+		letter-spacing: 1px;
+		color: #ef4444;
+		border: 1px solid rgba(239,68,68,0.3);
+		padding: 2px 8px;
+		border-radius: 4px;
 	}
-	.cr-tag-exam { color: var(--exam); opacity: 0; }
-	.cr-tag-flag { color: var(--flag); opacity: 0; }
-
-	/* The loop only runs while the demo is on screen */
-	.project-demo.in-view .cr-mic      { animation: cr-press var(--t) infinite; }
-	.project-demo.in-view .cr-wave     { animation: cr-listen var(--t) infinite; }
-	.project-demo.in-view .cr-wave i   { animation: cr-beat 0.55s ease-in-out infinite alternate; }
-	.project-demo.in-view .cr-rec      { animation: cr-rec var(--t) infinite; }
-	.project-demo.in-view .cr-saved    { animation: cr-saved var(--t) infinite; }
-	.project-demo.in-view .cr-steps    { animation: cr-steps var(--t) infinite; }
-	.project-demo.in-view .cr-link span { animation: cr-link var(--t) infinite; }
-	.project-demo.in-view .cr-step-1 :is(svg, .cr-label) { animation: cr-one var(--t) infinite; }
-	.project-demo.in-view .cr-step-2 :is(svg, .cr-label) { animation: cr-two var(--t) infinite; }
-	.project-demo.in-view .cr-step-3 :is(svg, .cr-label) { animation: cr-three var(--t) infinite; }
-	.project-demo.in-view .cr-line-1   { animation: cr-l1 var(--t) infinite; }
-	.project-demo.in-view .cr-line-2   { animation: cr-l2 var(--t) infinite; }
-	.project-demo.in-view .cr-line-3   { animation: cr-l3 var(--t) infinite; }
-	.project-demo.in-view .cr-line-4   { animation: cr-l4 var(--t) infinite; }
-	.project-demo.in-view .cr-tag-exam { animation: cr-exam var(--t) infinite; }
-	.project-demo.in-view .cr-tag-flag { animation: cr-flag var(--t) infinite; }
-
-	@keyframes cr-press  { 0%, 3% { transform: none; } 4.5% { transform: scale(0.82); } 6.5%, 100% { transform: none; } }
-	@keyframes cr-listen { 0%, 5% { opacity: 0.25; } 7%, 71% { opacity: 1; } 74%, 100% { opacity: 0.25; } }
-	@keyframes cr-beat   { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
-	@keyframes cr-rec    { 0%, 5% { opacity: 0; } 7%, 71% { opacity: 1; } 73%, 100% { opacity: 0; } }
-	@keyframes cr-saved  { 0%, 74% { opacity: 0; } 77%, 98% { opacity: 1; } 100% { opacity: 0; } }
-	@keyframes cr-steps  { 0%, 8% { opacity: 0; } 10%, 31% { opacity: 1; } 33%, 100% { opacity: 0; } }
-	@keyframes cr-link   { 0%, 13% { transform: scaleX(0); } 16%, 20% { transform: scaleX(0.5); } 23%, 100% { transform: scaleX(1); } }
-	@keyframes cr-one    { 0%, 8% { opacity: 0.35; } 10%, 100% { opacity: 1; } }
-	@keyframes cr-two    { 0%, 15% { opacity: 0.35; } 17%, 100% { opacity: 1; } }
-	@keyframes cr-three  { 0%, 22% { opacity: 0.35; } 24%, 100% { opacity: 1; } }
-	@keyframes cr-l1 { 0%, 33% { opacity: 0; transform: translateY(6px); } 36%, 98% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-	@keyframes cr-l2 { 0%, 40% { opacity: 0; transform: translateY(6px); } 43%, 98% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-	@keyframes cr-l3 {
-		0%, 47%   { opacity: 0; transform: translateY(6px); background: var(--surface2); }
-		50%, 52%  { opacity: 1; transform: none; background: var(--surface2); }
-		55%, 98%  { opacity: 1; transform: none; background: color-mix(in srgb, #f59e0b 20%, var(--surface2)); }
-		100%      { opacity: 0; background: color-mix(in srgb, #f59e0b 20%, var(--surface2)); }
+	.live-dot {
+		width: 5px; height: 5px;
+		border-radius: 50%;
+		background: #ef4444;
+		animation: pulse-dot 1s ease-in-out infinite;
 	}
-	@keyframes cr-l4 { 0%, 58% { opacity: 0; transform: translateY(6px); } 61%, 98% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-	@keyframes cr-exam { 0%, 52% { opacity: 0; transform: scale(0.7); } 55%, 100% { opacity: 1; transform: none; } }
-	@keyframes cr-flag { 0%, 65% { opacity: 0; transform: scale(0.7); } 68%, 100% { opacity: 1; transform: none; } }
-
-	@media (prefers-reduced-motion: reduce) {
-		.project-demo .cr-screen, .project-demo .cr-screen * { animation: none !important; }
-		.cr-line, .cr-tag, .cr-saved { opacity: 1 !important; }
+	@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+	.cr-lines { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+	.cr-line {
+		font-size: 12px;
+		color: var(--text-secondary);
+		line-height: 1.5;
+		padding: 6px 10px;
+		background: var(--surface2);
+		border-radius: 6px;
+		opacity: 0;
+		transform: translateY(6px);
+		transition: opacity 0.5s, transform 0.5s;
 	}
-	:global(html:not([data-theme="light"])) .cr-screen { --exam: #fbbf24; --flag: #f87171; --ok: #4ade80; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .cr-line-1 { opacity: 1; transform: none; transition-delay: 0s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .cr-line-2 { opacity: 1; transform: none; transition-delay: 0.15s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .cr-line-3 { opacity: 1; transform: none; transition-delay: 0.3s; }
+	:global(:is(.project-row:hover, .project-demo.in-view)) .cr-line-4 { opacity: 1; transform: none; transition-delay: 0.45s; }
+	.cr-typing { color: var(--blue) !important; }
+	.cursor { animation: blink 0.8s step-end infinite; }
+	@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+	.cr-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+	.cr-waveform { display: flex; align-items: center; gap: 2px; height: 24px; }
+	.wave-bar {
+		width: 3px;
+		height: 6px;
+		background: var(--blue);
+		border-radius: 2px;
+		opacity: 0.3;
+		transition: height 0.3s, opacity 0.3s;
+	}
+	:global(:is(.project-row:hover, .project-demo.in-view)) .wave-bar {
+		opacity: 0.7;
+		animation: wave-anim 0.8s ease-in-out infinite alternate;
+	}
+	@keyframes wave-anim {
+		from { height: 4px; }
+		to   { height: 20px; }
+	}
+	.cr-timer { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--text-muted); }
 </style>
 
 <script>
