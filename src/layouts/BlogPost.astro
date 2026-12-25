@@ -1,6 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
+import { existsSync } from 'node:fs';
+import sharp from 'sharp';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
@@ -15,6 +17,15 @@ type Props = CollectionEntry<'blog'>['data'] & {
 const { title, description, pubDate, updatedDate, heroImage, tags, headings = [], readTime, relatedPosts = [] } = Astro.props;
 const tocHeadings = headings.filter(h => h.depth <= 3);
 const coverImg = heroImage ?? null;
+
+// A light cover goes muddy under the dark overlay, so it gets its own layout:
+// title on the page background, the image below in its real colours.
+let lightCover = false;
+const coverFile = coverImg?.startsWith('/') ? `./public${coverImg}` : null;
+if (coverFile && existsSync(coverFile)) {
+	const { channels } = await sharp(coverFile).stats();
+	lightCover = channels.slice(0, 3).reduce((sum, c) => sum + c.mean, 0) / 3 > 170;
+}
 ---
 
 <html lang="en">
@@ -29,8 +40,8 @@ const coverImg = heroImage ?? null;
 
 		<article class="post-article">
 			<!-- Hero cover -->
-			<div class="post-cover" style={coverImg ? `background-image:url('${coverImg}')` : ''}>
-				<div class="cover-overlay"></div>
+			<div class:list={['post-cover', { light: lightCover }]} style={coverImg && !lightCover ? `background-image:url('${coverImg}')` : ''}>
+				{!lightCover && <div class="cover-overlay"></div>}
 				<div class="container">
 					<div class="cover-content animate-fadeInDown">
 						<a href="/blog" class="back-crumb">← Writing</a>
@@ -50,6 +61,7 @@ const coverImg = heroImage ?? null;
 							)}
 						</div>
 					</div>
+					{lightCover && <img class="cover-img animate-fadeInUp" src={coverImg} alt="" />}
 				</div>
 			</div>
 
@@ -245,6 +257,16 @@ const coverImg = heroImage ?? null;
 		color: rgba(255,255,255,0.4);
 	}
 	.updated-note { color: rgba(255,255,255,0.3); }
+
+	/* Light cover: plain header, full image below */
+	.post-cover.light { display: block; min-height: 0; background: none; }
+	.post-cover.light .cover-content { padding: 64px 0 36px; }
+	.post-cover.light .post-title { color: var(--text); }
+	.post-cover.light :is(.post-desc, .cover-tag) { color: var(--text-secondary); }
+	.post-cover.light .cover-tag { border-color: var(--border); }
+	.post-cover.light :is(.back-crumb, .post-meta, .updated-note) { color: var(--text-muted); }
+	.post-cover.light .back-crumb:hover { color: var(--text); }
+	.cover-img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px; }
 
 	/* Content layout — centered prose + TOC to the right */
 	.content-layout {
@@ -466,6 +488,9 @@ const coverImg = heroImage ?? null;
 	@media (max-width: 720px) {
 		.post-cover { min-height: 360px; }
 		.cover-content { padding: 40px 0 40px; }
+		.post-cover.light { min-height: 0; }
+		.post-cover.light .cover-content { padding: 32px 0 24px; }
+		.cover-img { aspect-ratio: 16 / 9; }
 		.content-layout { padding: 40px 0 32px; grid-template-columns: 1fr; }
 	}
 
