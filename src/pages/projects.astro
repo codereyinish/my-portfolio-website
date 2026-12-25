@@ -405,6 +405,10 @@ import { TECH_ICONS } from '../lib/techIcons';
 		.project-row { grid-template-columns: 1fr; gap: 40px; }
 		.project-right { max-width: 560px; }
 	}
+	/* Phones: text only, no illustration or timeline box */
+	@media (max-width: 768px) {
+		.project-right { display: none; }
+	}
 	@media (max-width: 580px) {
 		.page-main { padding-top: 80px; }
 	}
