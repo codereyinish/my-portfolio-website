@@ -10,9 +10,8 @@ const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-// Base tag set — always shown even if no posts have them yet
-const baseTags = ['AI', 'Building', 'Python', 'Web', 'React', 'Startups', 'Tools', 'Learning', 'Career', 'Life', 'Tutorial'];
-const allTags: string[] = ['All Posts', ...baseTags];
+// Only categories that have a post
+const allTags: string[] = ['All Posts'];
 posts.forEach(post => {
 	(post.data.tags ?? []).forEach(t => {
 		if (!allTags.includes(t)) allTags.push(t);
@@ -386,7 +385,10 @@ kbd {
 @media (max-width: 700px) {
 	.posts-grid { grid-template-columns: 1fr; }
 	.page-main { padding-top: 80px; }
-	.filter-bar { padding: 0 20px; }
+	.filter-bar { padding: 12px 20px; height: auto; flex-wrap: wrap; }
+	.filter-tags { flex: 1 0 100%; }
+	.search-right, .search-wrap { flex: 1; }
+	.search-input { flex: 1; min-width: 0; }
 	.grid-wrap { padding: 32px 20px 60px; }
 }
 </style>
