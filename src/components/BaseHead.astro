@@ -28,7 +28,7 @@ const ogImage = new URL(
 	// Apply saved theme before paint to avoid a flash of the wrong theme
 	try {
 		var t = localStorage.getItem('theme');
-		document.documentElement.dataset.theme = t || 'light';
+		document.documentElement.dataset.theme = t || 'dark';
 	} catch (e) {}
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
