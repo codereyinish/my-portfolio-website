@@ -48,6 +48,8 @@ export const TECH_ICONS: Record<string, string> = {
 		`<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#22C55E"/><path d="M7 10l-3 2 3 2M17 10l3 2-3 2" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>`,
 	'Vector DB':
 		`<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="7" rx="7" ry="2.2" fill="#6366f1"/><path d="M5 7v4c0 1.2 3.1 2.2 7 2.2S19 12.2 19 11V7" fill="#4f46e5"/><ellipse cx="12" cy="11" rx="7" ry="2.2" fill="#4f46e5"/><path d="M5 11v5c0 1.2 3.1 2.2 7 2.2S19 17.2 19 16v-5" fill="#3730a3"/><ellipse cx="12" cy="16" rx="7" ry="2.2" fill="#3730a3"/></svg>`,
+	Shell:
+		`<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="1" y="3" width="22" height="18" rx="4" fill="#3f3f46"/><path d="M6 9l3.5 3L6 15M12 15.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 	Go:
 		`<svg width="18" height="18" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3" fill="#00ADD8"/><text x="12" y="16" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle">Go</text></svg>`,
 	WireGuard:
