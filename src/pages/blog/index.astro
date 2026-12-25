@@ -86,7 +86,9 @@ function readTime(body: string | undefined) {
 								data-desc={(post.data.description ?? '').toLowerCase()}
 							>
 								<div class="post-img-wrap">
-									<div class="post-img" style={(() => { const img = post.data.thumbnail ?? post.data.heroImage; return img ? `background-image:url('${img}')` : ''; })()}></div>
+									{(post.data.thumbnail ?? post.data.heroImage)
+										? <img class="post-img" src={post.data.thumbnail ?? post.data.heroImage} alt="" />
+										: <div class="post-img"></div>}
 								</div>
 								<div class="post-body">
 									<div class="post-tag-row">
@@ -314,15 +316,10 @@ kbd {
 .post-img {
 	width: 100%;
 	aspect-ratio: 16/10;
-	background-size: cover;
-	background-position: center;
+	display: block;
+	object-fit: cover;
 	background-color: var(--surface2);
 	border-radius: 10px;
-	overflow: hidden;
-	transition: transform 0.4s ease;
-}
-.post-card:hover .post-img {
-	transform: scale(1.02);
 }
 
 /* Text below image */
