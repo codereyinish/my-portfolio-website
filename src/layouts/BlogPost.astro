@@ -21,10 +21,16 @@ const coverImg = heroImage ?? null;
 // A light cover goes muddy under the dark overlay, so it gets its own layout:
 // the title in dark ink on the cover, the drawing beside it in its real colours.
 let lightCover = false;
+let paper = '';
 const coverFile = coverImg?.startsWith('/') ? `./public${coverImg}` : null;
 if (coverFile && existsSync(coverFile)) {
 	const { channels } = await sharp(coverFile).stats();
 	lightCover = channels.slice(0, 3).reduce((sum, c) => sum + c.mean, 0) / 3 > 170;
+	// The area around the drawing takes the paper colour from the image's left edge.
+	const { width, height } = await sharp(coverFile).metadata();
+	const strip = { left: 0, top: 0, width: Math.round(width * 0.12), height };
+	const edge = await sharp(await sharp(coverFile).extract(strip).toBuffer()).stats();
+	paper = `rgb(${edge.channels.slice(0, 3).map(c => Math.round(c.mean)).join(',')})`;
 }
 ---
 
@@ -40,7 +46,7 @@ if (coverFile && existsSync(coverFile)) {
 
 		<article class="post-article">
 			<!-- Hero cover -->
-			<div class:list={['post-cover', { light: lightCover }]} style={coverImg && !lightCover ? `background-image:url('${coverImg}')` : ''}>
+			<div class:list={['post-cover', { light: lightCover }]} style={lightCover ? `--paper:${paper}` : coverImg ? `background-image:url('${coverImg}')` : ''}>
 				{lightCover ? <img class="cover-img" src={coverImg} alt="" /> : <div class="cover-overlay"></div>}
 				<div class="container">
 					<div class="cover-content animate-fadeInDown">
@@ -257,9 +263,9 @@ if (coverFile && existsSync(coverFile)) {
 	}
 	.updated-note { color: rgba(255,255,255,0.3); }
 
-	/* Light cover: title on the left, drawing on the right, on the cover's own cream.
+	/* Light cover: title on the left, drawing on the right, on the cover's own paper colour.
 	   The image edges fade out so it blends into the background. */
-	.post-cover.light { overflow: hidden; background: #faf6eb; }
+	.post-cover.light { overflow: hidden; background: var(--paper); }
 	.post-cover.light .cover-content { max-width: min(500px, 38vw); }
 	.post-cover.light .post-title { color: #18181b; }
 	.post-cover.light :is(.post-desc, .cover-tag) { color: #45454d; }
