@@ -24,7 +24,24 @@ const aimlBadges  = ['OpenAI API', 'Whisper', 'RAG', 'Fine-tuning', 'Jupyter', '
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={`${SITE_TITLE} | AI Engineer in New York`} description={SITE_DESCRIPTION} />
+		<!-- Tells search engines who the site is about -->
+		<script is:inline type="application/ld+json" set:html={JSON.stringify({
+			'@context': 'https://schema.org',
+			'@graph': [
+				{ '@type': 'WebSite', name: SITE_TITLE, url: 'https://manishbista.com/' },
+				{
+					'@type': 'Person',
+					name: SITE_TITLE,
+					url: 'https://manishbista.com/',
+					image: 'https://manishbista.com/manish-portrait.jpg',
+					jobTitle: 'AI Engineer',
+					address: { '@type': 'PostalAddress', addressLocality: 'New York', addressCountry: 'US' },
+					alumniOf: { '@type': 'CollegeOrUniversity', name: "St. Joseph's University" },
+					sameAs: ['https://github.com/codereyinish', 'https://linkedin.com/in/manish-bista'],
+				},
+			],
+		})} />
 	</head>
 	<body>
 		<Header />
