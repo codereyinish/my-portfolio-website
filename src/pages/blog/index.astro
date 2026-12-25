@@ -10,8 +10,9 @@ const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-// Blog categories, in the order they show in the bar
-const allTags = ['All Posts', 'Neural Network', 'AI', 'Networking', 'Cloud / DevOps', 'Startup', 'Personal'];
+// Blog categories, in the order they show in the bar; one appears once it has a post
+const categories = ['Neural Network', 'AI', 'Networking', 'Cloud / DevOps', 'Startup', 'Personal'];
+const allTags = ['All Posts', ...categories.filter(c => posts.some(p => p.data.tags?.includes(c)))];
 
 function readTime(body: string | undefined) {
 	if (!body) return '5 min read';
