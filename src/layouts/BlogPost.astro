@@ -205,12 +205,7 @@ if (coverFile && existsSync(coverFile)) {
 	.cover-overlay {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(
-			to bottom,
-			rgba(0,0,0,0.55) 0%,
-			rgba(0,0,0,0.75) 60%,
-			rgba(0,0,0,0.97) 100%
-		);
+		background: linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0.05) 80%);
 	}
 	.cover-content {
 		position: relative;
@@ -334,6 +329,7 @@ if (coverFile && existsSync(coverFile)) {
 	.prose :global(p) { margin-bottom: 1.75em; }
 	.prose :global(a) {
 		color: var(--blue);
+		overflow-wrap: anywhere;
 		border-bottom: 1px solid rgba(59,130,246,0.3);
 		transition: border-color 0.2s;
 	}
@@ -507,6 +503,7 @@ if (coverFile && existsSync(coverFile)) {
 	}
 	@media (max-width: 720px) {
 		.post-cover { min-height: 360px; }
+		.cover-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.8) 55%); }
 		.cover-content { padding: 40px 0 40px; }
 		.content-layout { padding: 40px 0 32px; grid-template-columns: 1fr; }
 	}

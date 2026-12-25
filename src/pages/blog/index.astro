@@ -10,14 +10,9 @@ const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-// Base tag set — always shown even if no posts have them yet
-const baseTags = ['AI', 'Building', 'Python', 'Web', 'React', 'Startups', 'Tools', 'Learning', 'Career', 'Life', 'Tutorial'];
-const allTags: string[] = ['All Posts', ...baseTags];
-posts.forEach(post => {
-	(post.data.tags ?? []).forEach(t => {
-		if (!allTags.includes(t)) allTags.push(t);
-	});
-});
+// Blog categories, in the order they show in the bar; one appears once it has a post
+const categories = ['Neural Network', 'AI', 'Networking', 'Cloud / DevOps', 'Startup', 'Personal'];
+const allTags = ['All Posts', ...categories.filter(c => posts.some(p => p.data.tags?.includes(c)))];
 
 function readTime(body: string | undefined) {
 	if (!body) return '5 min read';
@@ -86,7 +81,9 @@ function readTime(body: string | undefined) {
 								data-desc={(post.data.description ?? '').toLowerCase()}
 							>
 								<div class="post-img-wrap">
-									<div class="post-img" style={(() => { const img = post.data.thumbnail ?? post.data.heroImage; return img ? `background-image:url('${img}')` : ''; })()}></div>
+									{(post.data.thumbnail ?? post.data.heroImage)
+										? <img class="post-img" src={post.data.thumbnail ?? post.data.heroImage} alt="" />
+										: <div class="post-img"></div>}
 								</div>
 								<div class="post-body">
 									<div class="post-tag-row">
@@ -314,15 +311,10 @@ kbd {
 .post-img {
 	width: 100%;
 	aspect-ratio: 16/10;
-	background-size: cover;
-	background-position: center;
+	display: block;
+	object-fit: cover;
 	background-color: var(--surface2);
 	border-radius: 10px;
-	overflow: hidden;
-	transition: transform 0.4s ease;
-}
-.post-card:hover .post-img {
-	transform: scale(1.02);
 }
 
 /* Text below image */
@@ -389,7 +381,10 @@ kbd {
 @media (max-width: 700px) {
 	.posts-grid { grid-template-columns: 1fr; }
 	.page-main { padding-top: 80px; }
-	.filter-bar { padding: 0 20px; }
+	.filter-bar { padding: 12px 20px; height: auto; flex-wrap: wrap; }
+	.filter-tags { flex: 1 0 100%; }
+	.search-right, .search-wrap { flex: 1; }
+	.search-input { flex: 1; min-width: 0; }
 	.grid-wrap { padding: 32px 20px 60px; }
 }
 </style>
