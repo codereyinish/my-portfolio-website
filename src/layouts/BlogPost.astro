@@ -19,7 +19,7 @@ const tocHeadings = headings.filter(h => h.depth <= 3);
 const coverImg = heroImage ?? null;
 
 // A light cover goes muddy under the dark overlay, so it gets its own layout:
-// title on the page background, the image below in its real colours.
+// the title in dark ink on the cover, the drawing beside it in its real colours.
 let lightCover = false;
 const coverFile = coverImg?.startsWith('/') ? `./public${coverImg}` : null;
 if (coverFile && existsSync(coverFile)) {
@@ -41,7 +41,7 @@ if (coverFile && existsSync(coverFile)) {
 		<article class="post-article">
 			<!-- Hero cover -->
 			<div class:list={['post-cover', { light: lightCover }]} style={coverImg && !lightCover ? `background-image:url('${coverImg}')` : ''}>
-				{!lightCover && <div class="cover-overlay"></div>}
+				{lightCover ? <img class="cover-img" src={coverImg} alt="" /> : <div class="cover-overlay"></div>}
 				<div class="container">
 					<div class="cover-content animate-fadeInDown">
 						<a href="/blog" class="back-crumb">← Writing</a>
@@ -61,7 +61,6 @@ if (coverFile && existsSync(coverFile)) {
 							)}
 						</div>
 					</div>
-					{lightCover && <img class="cover-img animate-fadeInUp" src={coverImg} alt="" />}
 				</div>
 			</div>
 
@@ -258,15 +257,30 @@ if (coverFile && existsSync(coverFile)) {
 	}
 	.updated-note { color: rgba(255,255,255,0.3); }
 
-	/* Light cover: plain header, full image below */
-	.post-cover.light { display: block; min-height: 0; background: none; }
-	.post-cover.light .cover-content { padding: 64px 0 36px; }
-	.post-cover.light .post-title { color: var(--text); }
-	.post-cover.light :is(.post-desc, .cover-tag) { color: var(--text-secondary); }
-	.post-cover.light .cover-tag { border-color: var(--border); }
-	.post-cover.light :is(.back-crumb, .post-meta, .updated-note) { color: var(--text-muted); }
-	.post-cover.light .back-crumb:hover { color: var(--text); }
-	.cover-img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px; }
+	/* Light cover: title on the left, drawing on the right, on the cover's own cream.
+	   The image edges fade out so it blends into the background. */
+	.post-cover.light { overflow: hidden; background: #faf6eb; }
+	.post-cover.light .cover-content { max-width: min(500px, 38vw); }
+	.post-cover.light .post-title { color: #18181b; }
+	.post-cover.light :is(.post-desc, .cover-tag) { color: #45454d; }
+	.post-cover.light .cover-tag { border-color: rgba(0,0,0,0.2); }
+	.post-cover.light :is(.back-crumb, .post-meta, .updated-note) { color: #6b6b73; }
+	.post-cover.light .back-crumb:hover { color: #18181b; }
+	.cover-img {
+		position: absolute;
+		top: calc(50% + 30px);
+		left: calc(50% - min(19.7vw, 284px));
+		width: min(82vw, 1180px);
+		transform: translateY(-46%);
+		mask-image: linear-gradient(to right, transparent, #000 14%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
+		mask-composite: intersect;
+	}
+
+	@media (max-width: 900px) {
+		.post-cover.light { display: block; padding-top: 60px; }
+		.post-cover.light .cover-content { max-width: 680px; padding: 8px 0 36px; }
+		.cover-img { position: static; transform: none; width: 100%; aspect-ratio: 1.9 / 1; object-fit: cover; object-position: 50% 42%; }
+	}
 
 	/* Content layout — centered prose + TOC to the right */
 	.content-layout {
@@ -488,9 +502,6 @@ if (coverFile && existsSync(coverFile)) {
 	@media (max-width: 720px) {
 		.post-cover { min-height: 360px; }
 		.cover-content { padding: 40px 0 40px; }
-		.post-cover.light { min-height: 0; }
-		.post-cover.light .cover-content { padding: 32px 0 24px; }
-		.cover-img { aspect-ratio: 16 / 9; }
 		.content-layout { padding: 40px 0 32px; grid-template-columns: 1fr; }
 	}
 
